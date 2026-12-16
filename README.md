@@ -283,7 +283,8 @@ The map can be a few kilometres off along rivers. In testing, the Myanmar town o
 | 195 Indian missions in 136 countries | [MEA emergency contacts](https://www.mea.gov.in/emergency-no-missionspost) | Read 16 December 2026 |
 | Fee and payment rules | [Emigration (Amendment) Rules, 2017, rule 25](https://www.legitquest.com/act/emigration-amendment-rules-2017/945B) | 14 December 2017 |
 | Visa advice for Thailand | [Embassy of India, Bangkok](https://embassyofindiabangkok.gov.in/public/assets/pdf/advisory_sep20_bangkok.pdf) | 19 September 2024 |
-| Risky places | Embassy advisories, a Rajya Sabha reply and news reports listed in [`sources.json`](backend/data/sources.json) | 2023 to 2026 |
+| Risky places | Embassy advisories and news reports listed in [`sources.json`](backend/data/sources.json) | 2022 to 2026 |
+| The 19 countries needing emigration clearance | [MEA overview](https://www.mea.gov.in/images/pdf/01-Overview-of-work-of-Overseas-Employment-21-04-2026.pdf) | 21 April 2026 |
 | Speech models | [Vosk small Hindi and Indian English](https://alphacephei.com/vosk/models), Apache 2.0 | Versions 0.22 and 0.4 |
 | Country borders | [Natural Earth](https://www.naturalearthdata.com/), public domain | |
 
@@ -332,7 +333,7 @@ python scripts/ingest_agents.py ACTIVE.pdf STATE.pdf -o data/agents.json.gz
 
 ## 11. Testing and accuracy
 
-**73 automated tests** cover the rules, both PINs, alarms, encryption, deletion, damaged files, spoken offers and the AI limits. They run on every push to GitHub, and the start file is tested on Windows.
+**74 automated tests** cover the rules, both PINs, alarms, encryption, deletion, damaged files, spoken offers and the AI limits. They run on every push to GitHub, and the start file is tested on Windows.
 
 ### Accuracy
 

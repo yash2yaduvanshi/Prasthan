@@ -149,3 +149,10 @@ def test_check_again_and_complaint(client):
     assert client.post("/api/offers/check", json=claims).json()["decision"] == "stop"
     letter = client.post("/api/complaints/draft", json={"claims": claims, "name": "Ravi", "paid_amount": 120000}).json()
     assert "₹1,20,000" in letter["en"] and "Skyline Horizon Overseas" in letter["hi"] and "\n\nOffer details\n" in letter["en"]
+
+
+def test_emigration_clearance_covers_the_19_notified_countries():
+    from app.places import COUNTRIES, ECR_COUNTRIES, KNOWN_RISK, SOURCES
+    assert len(ECR_COUNTRIES) == 19 and "Iran" in ECR_COUNTRIES and "Iran" in COUNTRIES
+    assert status(read_claims("Welder job in Iran, work visa"), "clearance") == "unchecked"
+    assert all(key in SOURCES for key in KNOWN_RISK.values())

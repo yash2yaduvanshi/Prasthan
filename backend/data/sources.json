@@ -3,14 +3,15 @@
  "mea_advisory": {"title": "MEA advisory on fake overseas jobs and overcharging", "url": "https://www.mea.gov.in/images/pdf/05-List-2024.pdf", "date": "2023-12-14"},
  "fee_rule": {"title": "Emigration (Amendment) Rules, 2017, rule 25", "url": "https://www.legitquest.com/act/emigration-amendment-rules-2017/945B", "date": "2017-12-14"},
  "bangkok_advisory": {"title": "Embassy of India, Bangkok: advisory on job offers in Thailand", "url": "https://embassyofindiabangkok.gov.in/public/assets/pdf/advisory_sep20_bangkok.pdf", "date": "2024-09-19"},
- "thailand_jobs": {"title": "MEA advisory on fake digital marketing jobs in Thailand, reported by ThePrint", "url": "https://theprint.in/india/external-affairs-ministry-issues-advisory-against-fake-job-offers-in-thailand/1141227", "date": ""},
+ "thailand_jobs": {"title": "MEA advisory on fake digital marketing jobs in Thailand, reported by ThePrint", "url": "https://theprint.in/india/external-affairs-ministry-issues-advisory-against-fake-job-offers-in-thailand/1141227", "date": "2022-09-24"},
  "yangon_advisory": {"title": "Embassy of India, Yangon: agents and locations in the Myanmar job scam", "url": "https://audit.embassyofindiayangon.gov.in/public_files/assets/pdf/Advisory13September2023_yangon_new_21122023.PDF", "date": "2023-09-13"},
  "hpalu_report": {"title": "The Tribune: rescue from Hpa Lu, Myawaddy", "url": "https://www.tribuneindia.com/news/world/myanmar-32-indians-trapped-in-myawaddy-scam-repatriated-embassy-issues-warning", "date": "2025-04-11"},
- "maesot_report": {"title": "Rajya Sabha reply on Indians taken across the Thailand border near Mae Sot", "url": "https://rsdebate.nic.in/bitstream/123456789/759373/1/PQ_267_20032025_U2317_p358_p358.pdf", "date": "2025-03-20"},
+ "maesot_report": {"title": "ThePrint: 549 Indians repatriated; route from Bangkok to Mae Sot and KK Park", "url": "https://theprint.in/world/at-myanmars-kk-farm-indian-cyber-slaves-paid-in-baht-running-scams-worth-billions-of-dollars/2552672", "date": "2025-03-18"},
  "poipet_report": {"title": "RFA: 67 Indians rescued in Poipet, citing the Indian Embassy", "url": "https://www.rfa.org/english/news/cambodia/indians-rescued-online-scam-centers-10032024154557.html", "date": "2024-10-03"},
- "laos_advisory": {"title": "Embassy of India advisory on fake jobs in the Golden Triangle SEZ, reported by Daily Excelsior", "url": "https://www.dailyexcelsior.com/?p=1753234", "date": "2024-05-17"},
+ "laos_advisory": {"title": "All India Radio: MEA advisory on fake jobs in Cambodia, Laos and the Golden Triangle", "url": "https://www.newsonair.gov.in/government-issues-advisory-to-nationals-travelling-to-cambodia-for-jobs-to-be-wary-of-fake-agents", "date": "2024-05-17"},
  "cambodia_advisory": {"title": "Embassy of India, Phnom Penh advisory, reported by Khaosod English", "url": "https://www.khaosodenglish.com/news/2026/06/11/indian-warns-citizens-of-job-scam-and-human-trafficking-risks-in-cambodia/", "date": "2026-06-11"},
  "emigrate": {"title": "eMigrate portal, Government of India", "url": "https://emigrate.gov.in/", "date": ""},
  "mca": {"title": "MCA company master data", "url": "https://www.mca.gov.in/", "date": ""},
- "rdap": {"title": "Public domain registration record (RDAP)", "url": "https://rdap.org/", "date": ""}
+ "rdap": {"title": "Public domain registration record (RDAP)", "url": "https://rdap.org/", "date": ""},
+ "ecr_list": {"title": "MEA overview of overseas employment work: the 19 ECR countries", "url": "https://www.mea.gov.in/images/pdf/01-Overview-of-work-of-Overseas-Employment-21-04-2026.pdf", "date": "2026-04-21"}
 }

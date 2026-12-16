@@ -28,6 +28,7 @@
   "Australia": ["australia", "ऑस्ट्रेलिया"],
   "New Zealand": ["new zealand", "न्यूजीलैंड"],
   "United Kingdom": ["united kingdom", "england", "ब्रिटेन"],
+  "Iran": ["iran", "ईरान"],
   "Iraq": ["iraq", "इराक"],
   "Jordan": ["jordan", "जॉर्डन"],
   "Nepal": ["nepal", "नेपाल"],
@@ -83,5 +84,5 @@
   "Poipet": "poipet_report",
   "Golden Triangle SEZ": "laos_advisory"
  },
- "ecr_countries": ["Afghanistan", "Bahrain", "Indonesia", "Iraq", "Jordan", "Kuwait", "Lebanon", "Libya", "Malaysia", "Oman", "Qatar", "Saudi Arabia", "South Sudan", "Sudan", "Syria", "Thailand", "United Arab Emirates", "Yemen"]
+ "ecr_countries": ["Afghanistan", "Bahrain", "Indonesia", "Iran", "Iraq", "Jordan", "Kuwait", "Lebanon", "Libya", "Malaysia", "Oman", "Qatar", "Saudi Arabia", "South Sudan", "Sudan", "Syria", "Thailand", "United Arab Emirates", "Yemen"]
 }

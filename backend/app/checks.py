@@ -266,7 +266,7 @@ def check_route(c: Claims) -> list[Finding]:
 
 def check_role(c: Claims) -> list[Finding]:
     if c.country in TARGETED_COUNTRIES and c.job_title and TARGETED_JOBS.search(c.job_title):
-        src = {"Cambodia": "cambodia_advisory", "Myanmar": "yangon_advisory", "Thailand": "thailand_jobs"}.get(c.country, "laos_advisory")
+        src = "thailand_jobs" if c.country in ("Thailand", "Myanmar") else "laos_advisory"
         return [Finding(
             code="role", status="warning", title=_t("This job matches an official warning", "यह नौकरी सरकारी चेतावनी से मिलती है"),
             detail=_t(f"Indian embassies have warned about fake online, call-centre and marketing jobs in this region. Contact the Indian embassy for {c.country} before you accept.",
@@ -317,7 +317,7 @@ def check_clearance(c: Claims) -> list[Finding]:
         detail=_t(f"If your passport says ECR, you need government clearance through eMigrate before you leave for a job in {c.country}. A licensed agent applies for it.",
                   f"अगर आपके पासपोर्ट पर ECR लिखा है, तो {c.country} में नौकरी पर जाने से पहले eMigrate से सरकार की उत्प्रवास मंज़ूरी चाहिए। लाइसेंस वाला एजेंट इसके लिए आवेदन करता है।"),
         ask=_t("Will you apply for my emigration clearance on eMigrate?", "क्या आप eMigrate पर मेरे उत्प्रवास मंज़ूरी (EC) के लिए आवेदन करेंगे?"),
-        source=SOURCES["emigrate"])]
+        source=SOURCES["ecr_list"])]
 
 
 CIN_STATES = set("AN AP AR AS BR CH CT CG DD DL DN GA GJ HP HR JH JK KA KL LA LD LH MH ML MN MP MZ NL OD OR PB PY RJ SK TG TN TR TS UK UP UR UT WB".split())
