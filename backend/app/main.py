@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text as sql
 from sqlalchemy.orm import Session as DbSession
 
-from . import alerts, journeys
+from . import alerts, journeys, speech
 from .ai_reader import fill_gaps
 from .checks import Report, build_report
 from .complaint import ComplaintRequest, draft
@@ -24,7 +24,7 @@ from .contacts import contacts_for
 from .db import Journey, Session, create_tables
 from .extraction import Claims, read_claims
 from .places import CITIES, COUNTRIES
-from .reading import MAX_BYTES, MAX_CHARS, UnreadableFile, clean, read_file
+from .reading import MAX_BYTES, MAX_CHARS, UnreadableFile, clean, photos_supported, read_file
 from .registry import registry
 from .security import RateLimiter
 
@@ -44,7 +44,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Prasthan API", version="1.0.0", lifespan=lifespan,
               docs_url=None if settings.production else "/api/docs", openapi_url=None if settings.production else "/api/openapi.json")
 limiter = RateLimiter(settings.rate_limit_per_minute)
-CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
        "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 
 
@@ -95,7 +95,7 @@ def meta() -> dict:
     reg = registry()
     return {"agents": sum(a.active for a in reg.agents), "as_on": reg.as_on, "source_url": reg.source_url, "countries": COUNTRIES,
             "cities": {name: c[0] for name, c in CITIES.items()}, "demo": settings.demo_mode,
-            "email_alerts": settings.email_enabled, "ai_reader": settings.llm_enabled}
+            "email_alerts": settings.email_enabled, "ai_reader": settings.llm_enabled, "reads_photos": photos_supported()}
 
 
 @app.get("/api/agents")
@@ -133,6 +133,16 @@ async def read_offer(text: Annotated[str, Form(max_length=MAX_CHARS * 2)] = "", 
         return CheckResult(text=full, claims=claims, report=build_report(claims))
 
     return await run_in_threadpool(work)
+
+
+@app.post("/api/speech")
+async def speech_to_text(file: Annotated[UploadFile, File()], lang: Annotated[Literal["en", "hi"], Form()]) -> dict[str, str]:
+    """Turn a short recording into text. The recording is not saved."""
+    data = await file.read(MAX_BYTES + 1)
+    try:
+        return {"text": await run_in_threadpool(speech.transcribe, data, lang)}
+    except speech.SpeechError as error:
+        raise HTTPException(error.status, error.code) from None
 
 
 @app.post("/api/offers/check")

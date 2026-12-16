@@ -64,6 +64,10 @@ input::placeholder, textarea::placeholder { color: #6a7270; }
 .error { color: var(--red); font-weight: 600; }
 .pair { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .tools { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+.voice { flex-basis: 100%; display: grid; gap: 0.6rem; border-left: 5px solid var(--board); padding-left: 1rem; }
+.voice .clock { font-variant-numeric: tabular-nums; color: var(--muted); }
+.level { height: 0.8rem; max-width: 24rem; background: var(--ground); border-radius: 4px; overflow: hidden; }
+.level i { display: block; height: 100%; background: var(--green); transition: width 0.1s linear; }
 .file { overflow-wrap: anywhere; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.95rem; padding: 0.5rem 1.15rem; font: inherit; font-weight: 600; text-align: center; text-decoration: none; border-radius: 4px; cursor: pointer; border: 2px solid var(--enamel); color: var(--enamel); background: transparent; }
 .button:hover { background: #dfe8f4; }

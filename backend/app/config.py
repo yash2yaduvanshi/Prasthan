@@ -24,6 +24,7 @@ class Settings:
     retention_days: int = field(default_factory=lambda: int(os.getenv("RETENTION_DAYS", "30")))
     rate_limit_per_minute: int = field(default_factory=lambda: int(os.getenv("RATE_LIMIT_PER_MINUTE", "30")))
     ocr_languages: str = field(default_factory=lambda: os.getenv("OCR_LANGUAGES", "eng+hin"))
+    speech_models: str = field(default_factory=lambda: os.getenv("SPEECH_MODELS") or str(ROOT / "models"))
     llm_base_url: str = field(default_factory=lambda: os.getenv("LLM_BASE_URL", "").rstrip("/"))
     llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", ""))
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", ""))

@@ -11,3 +11,4 @@ python-multipart==0.0.32
 rapidfuzz==3.14.7
 sqlalchemy==2.1.10
 uvicorn==0.54.0
+vosk==0.3.45

@@ -9,3 +9,5 @@ dist/
 *.db
 *.db-*
 .dev-encryption-key
+models/
+frontend/public/ocr/

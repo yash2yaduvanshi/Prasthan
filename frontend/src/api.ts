@@ -18,7 +18,7 @@ export type Report = {
 export type CheckResult = { text: string; claims: Claims; report: Report };
 export type Meta = {
   agents: number; as_on: string; source_url: string; countries: string[]; cities: Record<string, string>;
-  demo: boolean; email_alerts: boolean; ai_reader: boolean;
+  demo: boolean; email_alerts: boolean; ai_reader: boolean; reads_photos: boolean;
 };
 export type Agent = {
   name: string; licence: string; raid: string; district: string; state: string; status: string;
@@ -82,6 +82,12 @@ export const api = {
     form.set("text", text);
     if (file) form.set("file", file);
     return call<CheckResult>("/offers/read", { method: "POST", body: form });
+  },
+  speech: (sound: Blob, lang: Lang) => {
+    const form = new FormData();
+    form.set("file", sound, "voice.wav");
+    form.set("lang", lang);
+    return call<{ text: string }>("/speech", { method: "POST", body: form });
   },
   check: (claims: Claims) => call<Report>("/offers/check", json(claims)),
   complaint: (body: unknown) => call<Text>("/complaints/draft", json(body)),

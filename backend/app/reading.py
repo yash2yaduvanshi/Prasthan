@@ -35,6 +35,15 @@ def _languages() -> str:
     return "+".join(x for x in settings.ocr_languages.split("+") if x in installed) or "eng"
 
 
+def photos_supported() -> bool:
+    """Whether this server can read photos. If not, the web app reads them in the browser."""
+    try:
+        _languages()
+        return True
+    except (pytesseract.TesseractNotFoundError, pytesseract.TesseractError, OSError):
+        return False
+
+
 def _ocr(image: Image.Image) -> str:
     image = ImageOps.grayscale(ImageOps.exif_transpose(image).convert("RGB"))
     if image.resize((1, 1)).getpixel((0, 0)) < 110:  # dark-mode screenshot
@@ -89,7 +98,7 @@ def read_file(data: bytes) -> str:
     except UnreadableFile:
         raise
     except pytesseract.TesseractNotFoundError:
-        raise UnreadableFile("Photo reading is not set up on this server. Paste the message as text.") from None
+        raise UnreadableFile("This file is a scan, and this server cannot read scans. Add a photo or screenshot of it instead.") from None
     except UnicodeDecodeError:
         raise UnreadableFile("We can read photos, PDF, Word and text files.") from None
     except Exception:

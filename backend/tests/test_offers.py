@@ -135,7 +135,7 @@ def test_missing_ocr_gets_a_clear_message(client, monkeypatch):
     data = io.BytesIO()
     Image.new("RGB", (50, 50)).save(data, "PNG")
     reply = client.post("/api/offers/read", files={"file": ("a.png", data.getvalue())})
-    assert reply.status_code == 422 and "not set up" in reply.json()["detail"]
+    assert reply.status_code == 422 and "cannot read scans" in reply.json()["detail"]
 
 
 @pytest.mark.parametrize("data", [b"%PDF-1.4 broken", b"PK\x03\x04nope", b"\x89PNGbad", b"\x00\x01\x02\xff" * 20])
