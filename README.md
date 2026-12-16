@@ -56,7 +56,7 @@ The government already publishes the facts that would expose many of these offer
 
 | Feature | What the person sees |
 |---|---|
-| **Check an offer** | Paste text, speak, or add a photo, PDF or Word file. Each fact is marked with one of four results. |
+| **Check an offer** | Paste text or a screenshot, speak, or add a photo, PDF or Word file. Each fact is marked with one of four results. |
 | **Correct it** | If the app misread something, fix it and check again. |
 | **Ask** | A ready message with questions for the recruiter. |
 | **Look up an agent** | Search 2,447 active licensed agents by name or licence number. |
@@ -76,7 +76,7 @@ The government already publishes the facts that would expose many of these offer
 
 ### The signal
 
-The overall result is an Indian railway signal.
+The overall result is an Indian railway signal, shown on the stub of a boarding pass.
 
 | Lamp | When | Message |
 |---|---|---|
@@ -241,7 +241,7 @@ If the service fails, the app carries on without it.
 
 ## 7. How the journey tracker works
 
-<img src="docs/traveller.png" width="260" alt="The traveller's page after a check-in">
+<img src="docs/traveller.png" width="260" alt="The traveller's check-in page">
 
 1. The traveller and a family member set it up **on the family member's phone**. They enter the stops, how often to check in (6, 12 or 24 hours) and two PINs.
 2. The app makes two links. One goes to the traveller. The other stays with the family.
@@ -324,7 +324,11 @@ python scripts/ingest_agents.py ACTIVE.pdf STATE.pdf -o data/agents.json.gz
 | Agent list stored with the app | Fast, and works when the government site is down | Must be refreshed |
 | One server process | Simple and cheap to run | To grow, the alert watcher needs its own worker and rate limits need a shared store such as Redis |
 
-**The look.** Yellow station boards and railway signals are familiar across India, and departure is what the name means. Shapes are used along with colours, so colour-blind people can read the results.
+**The look.** *Prasthan* means departure, so the result is laid out as a boarding pass: the facts from the offer on the ticket, the railway signal on the stub. Three choices keep it easy to use:
+
+- The whole checker fits on one laptop screen. On a phone, the tabs sit at the bottom, within reach of a thumb.
+- Results are short rows that open when tapped, so people see all the problems first and read details when they want them.
+- Shapes are used along with colours, so colour-blind people can read the results. Text contrast is at least 4.5 to 1.
 
 ## 11. Testing and accuracy
 
@@ -435,7 +439,8 @@ frontend/src/
   photo.ts          reads photos in the browser
   strings.ts        every word, in English and Hindi
   api.ts            talks to the server
-  ui.tsx            shared parts, including the signal
+  ui.tsx            shared parts, including the signal and icons
+  Voice.tsx         the recording panel
   styles.css        the design
 .github/workflows/  tests on every push
 start.bat, run.py   set up and start everything
