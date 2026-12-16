@@ -1,0 +1,1372 @@
+{
+ "source": "Ministry of External Affairs, emergency contact numbers of Indian missions",
+ "source_url": "https://www.mea.gov.in/emergency-no-missionspost",
+ "checked": "2026-12-16",
+ "missions": [
+  {
+   "country": "Afghanistan",
+   "post": "CGI, Herat",
+   "phone": "93402221145",
+   "mobile": "93730705511",
+   "email": "cons.herat@mea.gov.in"
+  },
+  {
+   "country": "Afghanistan",
+   "post": "CGI, Jalalabad",
+   "phone": "93790336868",
+   "mobile": "93705169912",
+   "email": "cons.jalalabad@mea.gov.in"
+  },
+  {
+   "country": "Afghanistan",
+   "post": "EoI, Kabul",
+   "phone": "+93 707739565",
+   "mobile": "",
+   "email": "cons3.kabul@mea.gov.in"
+  },
+  {
+   "country": "Afghanistan",
+   "post": "CGI, Kandahar",
+   "phone": "93700320746",
+   "mobile": "93700320746",
+   "email": "cons.kandahar@mea.gov.in"
+  },
+  {
+   "country": "Afghanistan",
+   "post": "CGI, Mazar-e-Sharif",
+   "phone": "93785891303",
+   "mobile": "93785891303",
+   "email": "cons.mesharif@mea.gov.in"
+  },
+  {
+   "country": "Algeria",
+   "post": "EoI, Algiers",
+   "phone": "00213 23 47 27 02",
+   "mobile": "00-213-671-999-040",
+   "email": "cons.algiers@mea.gov.in"
+  },
+  {
+   "country": "Angola",
+   "post": "EoI, Luanda",
+   "phone": "931521458",
+   "mobile": "244- 931192916",
+   "email": "cons.luanda@mea.gov.in, comm.luanda@mea.gov.in"
+  },
+  {
+   "country": "Argentina",
+   "post": "EoI, Buenos Aires",
+   "phone": "+549-11-63305703",
+   "mobile": "",
+   "email": "cons.buenos@mea.gov.in"
+  },
+  {
+   "country": "Armenia",
+   "post": "EoI, Yerevan",
+   "phone": "+374 55 009 118",
+   "mobile": "+374 55 009 118",
+   "email": "cons.yerevan@mea.gov.in cons1.yerevan@mea.gov.in"
+  },
+  {
+   "country": "Australia",
+   "post": "HCI, Canberra",
+   "phone": "61432585493",
+   "mobile": "61432585493",
+   "email": "ppt.canberra@mea.gov.in"
+  },
+  {
+   "country": "Australia",
+   "post": "CGI, Melbourne",
+   "phone": "61396825800",
+   "mobile": "61430020828",
+   "email": "cons.melbourne@mea.gov.in"
+  },
+  {
+   "country": "Australia",
+   "post": "CGI, Perth",
+   "phone": "61431743681",
+   "mobile": "61431743681",
+   "email": "cons1.perth@mea.gov.in"
+  },
+  {
+   "country": "Australia",
+   "post": "CGI, Sydney",
+   "phone": "+61-2-9223-2702",
+   "mobile": "+61- 422 026 137",
+   "email": "cons.sydney@mea.gov.in"
+  },
+  {
+   "country": "Austria",
+   "post": "EoI, Vienna",
+   "phone": "+43 1 5058666",
+   "mobile": "+43 6768943748801",
+   "email": "cons1.vienna@mea.gov.in"
+  },
+  {
+   "country": "Azerbaijan",
+   "post": "EoI, Baku",
+   "phone": "[+994 12] 564 6344, 564 63 54",
+   "mobile": "+994 512071621",
+   "email": "cons.baku@mea.gov.in visa.baku@mea.gov.in"
+  },
+  {
+   "country": "Bahrain",
+   "post": "EoI, Bahrain",
+   "phone": "+973 17180529",
+   "mobile": "+973 39418071",
+   "email": "wel2.bahrain@mea.gov.in"
+  },
+  {
+   "country": "Bangladesh",
+   "post": "AHCI, Chittagong",
+   "phone": "+88-0241356073 /0241356074",
+   "mobile": "+880-1814654797",
+   "email": "cons.chittagong@mea.gov.in"
+  },
+  {
+   "country": "Bangladesh",
+   "post": "HCI, Dhaka",
+   "phone": "+880 2 55067301-8 Extn.1101",
+   "mobile": "+880-1937400591",
+   "email": "cons.dhaka@mea.gov.in"
+  },
+  {
+   "country": "Bangladesh",
+   "post": "AHCI, Khulna",
+   "phone": "880-2477730543, 880-2477730539",
+   "mobile": "880-1711409436, 880-1339893718",
+   "email": "attadmn.khulna@mea.gov.in hoc.khulna@mea.gov.in"
+  },
+  {
+   "country": "Bangladesh",
+   "post": "AHCI, Rajshahi",
+   "phone": "+880-721-861214",
+   "mobile": "+880-1708492917",
+   "email": "accts.rajshahi@mea.gov.in"
+  },
+  {
+   "country": "Bangladesh",
+   "post": "AHCI, Sylhet",
+   "phone": "+880 2996687001",
+   "mobile": "+880 1313076417",
+   "email": "cons.sylhet@mea.gov.in"
+  },
+  {
+   "country": "Belarus",
+   "post": "EoI, Minsk",
+   "phone": "+375-17-2375076",
+   "mobile": "+375-445115137",
+   "email": "hoc.minsk@mea.gov.in cons.minsk@mea.gov.in"
+  },
+  {
+   "country": "Belarus",
+   "post": "EoI, Brussels",
+   "phone": "+32-2-6451865 (Passport & Consular related grievances) +32-2-6451866 (Visa & OCI related grievances)",
+   "mobile": "+32-476748575 (Passport & Consular related grievances) +32-477772949 (Visa & OCI related grievances)",
+   "email": "cons.brussels@mea.gov.in & cons2.brussels@mea.gov.in"
+  },
+  {
+   "country": "Bhutan",
+   "post": "CGI, Phuentsholing",
+   "phone": "+975-5-252635",
+   "mobile": "+97517161137, +97517570788",
+   "email": "cons.psling@mea.gov.in"
+  },
+  {
+   "country": "Bhutan",
+   "post": "EoI, Thimphu",
+   "phone": "+975-2-322162, +975-2-327048",
+   "mobile": "+975-17128429, +975-17114209",
+   "email": "cons.thimphu@mea.gov.in hoc.thimphu@mea.gov.in"
+  },
+  {
+   "country": "Botswana",
+   "post": "HCI, Gaborone",
+   "phone": "(i) +267-3934372; (ii) +267-3953381",
+   "mobile": "(i) +267-71329355; (ii) +276-71434254",
+   "email": "(i) hoc.gaborone@mea.gov.in; (ii) cons.gaborone@mea.gov.in"
+  },
+  {
+   "country": "Brazil",
+   "post": "EoI, Brasilia",
+   "phone": "+51 61 3248 4006",
+   "mobile": "+55 61 98139 1127",
+   "email": "cons.brasilia@mea.gov.in"
+  },
+  {
+   "country": "Brazil",
+   "post": "CGI, Sao Paulo",
+   "phone": "+5511 3279 3772",
+   "mobile": "+55 11 993313484",
+   "email": "hoc.saopaulo@mea.gov.in"
+  },
+  {
+   "country": "Brunei Darussa",
+   "post": "HCI, Brunei Darussalam",
+   "phone": "+673 2339947",
+   "mobile": "+673 7193064",
+   "email": "cons.brunei@mea.gov.in"
+  },
+  {
+   "country": "Bulgaria",
+   "post": "EoI, Sofia",
+   "phone": "(1) 00359-29635685, (2) 00359-28581050",
+   "mobile": "(1) 00359888439800, (2) 00359876886165",
+   "email": "(1) hoc.sofia@mea.gov.in, (2) cons.sofia@mea.gov.in"
+  },
+  {
+   "country": "Burkina Faso",
+   "post": "EoI, Ouagadougou",
+   "phone": "+226 67 20 53 53",
+   "mobile": "",
+   "email": ""
+  },
+  {
+   "country": "Canada",
+   "post": "HCI, Ottawa",
+   "phone": "",
+   "mobile": "+16138994622",
+   "email": "cons1.ottawa@mea.gov.in cons.ottawa@mea.gov.in"
+  },
+  {
+   "country": "Canada",
+   "post": "CGI, Toronto",
+   "phone": "+1416960751/72",
+   "mobile": "+16476684108 (Emergency Number after office hours)",
+   "email": "welfare.toronto@mea.gov.in, Cons.toronto@mea.gov.in"
+  },
+  {
+   "country": "Canada",
+   "post": "CGI, Vancouver",
+   "phone": "(+1) 6046624643",
+   "mobile": "(+1) 604-551-9626",
+   "email": "cons2.vancouver@mea.gov.in"
+  },
+  {
+   "country": "Chile",
+   "post": "EoI, Santiago",
+   "phone": "+56 222289743 (O)",
+   "mobile": "+56 932154035",
+   "email": "cons.santiago@mea.gov.in"
+  },
+  {
+   "country": "China",
+   "post": "EoI, Beijing",
+   "phone": "0086-10-8531-2559",
+   "mobile": "0086-185-1428-4905",
+   "email": "cons1.beijing@mea.gov.in"
+  },
+  {
+   "country": "China",
+   "post": "CGI, Guangzhou",
+   "phone": "0086-20-85501509",
+   "mobile": "00-86-18924181065",
+   "email": "consulic.guangzhou@mea.gov.in"
+  },
+  {
+   "country": "China",
+   "post": "CGI, Hong Kong",
+   "phone": "00852-39709900",
+   "mobile": "00852-90771083",
+   "email": "consular.hongkong@mea.gov.in"
+  },
+  {
+   "country": "China",
+   "post": "CGI, Shanghai",
+   "phone": "+86-21-6275-8882/ 8885/ 8886",
+   "mobile": "+86-18930314575",
+   "email": "ccons.shanghai@mea.gov.in"
+  },
+  {
+   "country": "Cambodia",
+   "post": "EoI, Phnom Penh",
+   "phone": "855- 23210912, 855- 23210913",
+   "mobile": "855- 92881676",
+   "email": "cons.phnompenh@mea.gov.in, cons1.phnompenh@mea.gov.in"
+  },
+  {
+   "country": "Colombia",
+   "post": "EoI, Bogota",
+   "phone": "(+571) 6373259",
+   "mobile": "+57-3142768477",
+   "email": "pcc.bogota@mea.gov.in, consular.bogota@mea.gov.in, amboffice.bogota@mea.gov.in, hoc.bogota@mea.gov.in, visa.bogota@mea.gov.in"
+  },
+  {
+   "country": "Congo",
+   "post": "EoI, Kinshasa",
+   "phone": "+243971000491/92",
+   "mobile": "+243-808495177",
+   "email": "cons.kinshasa@mea.gov.in"
+  },
+  {
+   "country": "Cote-d’Ivoire",
+   "post": "EoI, Abidjan",
+   "phone": "00225-22479580",
+   "mobile": "00225-86757574",
+   "email": "cons.abidjan@mea.gov.in"
+  },
+  {
+   "country": "Croatia",
+   "post": "EoI, Zagreb",
+   "phone": "+385-1-4873239 / 4873241",
+   "mobile": "+385-995459062",
+   "email": "cons.zagreb@mea.gov.in"
+  },
+  {
+   "country": "Cuba",
+   "post": "EoI, Havana",
+   "phone": "(+535)2131818",
+   "mobile": "(+535)54818347",
+   "email": "cons.havana@mea.gov.in"
+  },
+  {
+   "country": "Cyprus",
+   "post": "HCI, Nicosia",
+   "phone": "(+357) 22351170",
+   "mobile": "(+357) 99613791",
+   "email": "cons.nicosia@mea.gov.in"
+  },
+  {
+   "country": "Czech Republic",
+   "post": "EoI, Prague",
+   "phone": "(+420) 702125338",
+   "mobile": "(+420) 702125338",
+   "email": "cons1.prague@mea.gov.in"
+  },
+  {
+   "country": "Denmark",
+   "post": "EoI, Copenhagen",
+   "phone": "+4539108634",
+   "mobile": "+4561598816",
+   "email": "cons.copenhagen@mea.gov.in"
+  },
+  {
+   "country": "Djibouti",
+   "post": "EoI, Djibouti",
+   "phone": "+253 21349246",
+   "mobile": "+253 77262076",
+   "email": "cons.djibouti@mea.gov.in"
+  },
+  {
+   "country": "Dominican Republic",
+   "post": "EoI, Santo Domingo",
+   "phone": "+ 1 (849) 205-5761",
+   "mobile": "+ 1 (849) 205-5761",
+   "email": "cons.sdomingo@mea.gov.in"
+  },
+  {
+   "country": "Egypt",
+   "post": "EoI, Cairo",
+   "phone": "+201211299905",
+   "mobile": "+201211299905",
+   "email": "cons.cairo@mea.gov.in"
+  },
+  {
+   "country": "Equatorial Guinea",
+   "post": "EoI, Malabo",
+   "phone": "+240 555 456 181",
+   "mobile": "+240 555 456 181",
+   "email": "cons.malabo@mea.gov.in"
+  },
+  {
+   "country": "Estonia",
+   "post": "EoI, Tallinn",
+   "phone": "+37256313997",
+   "mobile": "+37256313997",
+   "email": "cons.tallinn@mea.gov.in"
+  },
+  {
+   "country": "Eswatini",
+   "post": "HCI Mbabane",
+   "phone": "+268 24101621, +268 24047581",
+   "mobile": "+268 79068168",
+   "email": "cons.mbabane@mea.gov.in, hoc.mbabane@mea.gov.in"
+  },
+  {
+   "country": "Ethiopia",
+   "post": "EoI, Addis Ababa",
+   "phone": "",
+   "mobile": "+251-911506852 +251-951221549",
+   "email": "cons.addisababa@mea.gov.in"
+  },
+  {
+   "country": "Fiji",
+   "post": "HCI, Suva",
+   "phone": "+679-3301151- SS(Cons) +679-3301125- Exchange",
+   "mobile": "+679-9920462- SS (Cons) +679-9921474- (Emergency Number)",
+   "email": "cons.suva@mea.gov.in"
+  },
+  {
+   "country": "Finland",
+   "post": "EoI, Helsinki",
+   "phone": "+35892289910",
+   "mobile": "+358447579259",
+   "email": "cons.helsinki@mea.gov.in, visacons.helsinki@mea.gov.in,"
+  },
+  {
+   "country": "France,Monaco*",
+   "post": "EoI, Paris",
+   "phone": "33648340063",
+   "mobile": "33648340063",
+   "email": "cons.paris@mea.gov.in"
+  },
+  {
+   "country": "France,Monaco*",
+   "post": "CGI, St. Denis-Reunion Island",
+   "phone": "+262262417533",
+   "mobile": "+262693839839",
+   "email": "cons.reunion@mea.gov.in"
+  },
+  {
+   "country": "Gabon",
+   "post": "HCI Libreville",
+   "phone": "+241-077614184",
+   "mobile": "+241-77614184",
+   "email": "Cons.libreville@mea.gov.in"
+  },
+  {
+   "country": "Germany",
+   "post": "EoI, Berlin",
+   "phone": "0049-25795820",
+   "mobile": "0049-15172120983",
+   "email": ""
+  },
+  {
+   "country": "Germany",
+   "post": "CGI, Frankfurt",
+   "phone": "+49 69 153 00548",
+   "mobile": "0049-1622367665",
+   "email": "cons.frankfurt@mea.gov.in"
+  },
+  {
+   "country": "Germany",
+   "post": "CGI, Hamburg",
+   "phone": "+49-40-38036, 324744, 330557",
+   "mobile": "+49-15218925690",
+   "email": "cons.hamburg@mea.gov.in, visa.hamburg@mea.gov.in"
+  },
+  {
+   "country": "Germany",
+   "post": "CGI, Munich",
+   "phone": "+49 151 1766 2009",
+   "mobile": "+49 151 1766 2009",
+   "email": "cons.munich@mea.gov.in"
+  },
+  {
+   "country": "Ghana",
+   "post": "HCI, Accra",
+   "phone": "+233 307020907",
+   "mobile": "+233 263211711",
+   "email": "com1.accra@mea.gov.in"
+  },
+  {
+   "country": "Greece",
+   "post": "EoI, Athens",
+   "phone": "+30-6970017748",
+   "mobile": "+30-6970017748",
+   "email": "consular@indianembassy.gr"
+  },
+  {
+   "country": "Guatemala",
+   "post": "EoI, Guatemala City",
+   "phone": "+502-40385064",
+   "mobile": "+502-40385064",
+   "email": "cons.guatemala@gmail.com"
+  },
+  {
+   "country": "Guyana",
+   "post": "HCI, Georgetown",
+   "phone": "5926230704",
+   "mobile": "5926230704",
+   "email": "cons.georgetown@mea.gov.in"
+  },
+  {
+   "country": "Haiti",
+   "post": "EoI, Santo Domingo",
+   "phone": "+ 1 (849) 205-5761",
+   "mobile": "+ 1 (849) 205-5761",
+   "email": "cons.sdomingo@mea.gov.in"
+  },
+  {
+   "country": "Hungary",
+   "post": "EoI, Budapest",
+   "phone": "0036-13257742/43",
+   "mobile": "0036305199944; 0036308517373",
+   "email": "hoc.budapest@mea.gov.in; cons.budapest@mea.gov.in"
+  },
+  {
+   "country": "Iceland",
+   "post": "EoI, Reykjavik",
+   "phone": "+3545349955",
+   "mobile": "3547787134",
+   "email": "admn.reykjavik@mea.gov.in"
+  },
+  {
+   "country": "Indonesia",
+   "post": "CGI, Bali",
+   "phone": "+62 8158889107",
+   "mobile": "+62 8158889107",
+   "email": "cons.bali@mea.gov.in,"
+  },
+  {
+   "country": "Indonesia",
+   "post": "EoI, Jakarta",
+   "phone": "+ 62 21 525 6094",
+   "mobile": "+62-816-774-883",
+   "email": "cons.jakarta@mea.gov.in"
+  },
+  {
+   "country": "Indonesia",
+   "post": "CGI, Medan",
+   "phone": "(+62 61) 4531308",
+   "mobile": "+62 811 6059 795",
+   "email": "cons.medan@mea.gov.in"
+  },
+  {
+   "country": "Iran",
+   "post": "EoI, Tehran",
+   "phone": "0098-21-88755103-5",
+   "mobile": "+98 912 810 9115, +98 912 810 9109, +98 912 810 9102, +98 993 217 9359",
+   "email": "cons.tehran@mea.gov.in, cons1.tehran@mea.gov.in"
+  },
+  {
+   "country": "Iran",
+   "post": "CoI, Bandar Abbas",
+   "phone": "0098-7633618049",
+   "mobile": "+98 917 769 9036",
+   "email": "hoc.babbas@mea.gov.in"
+  },
+  {
+   "country": "Iran",
+   "post": "CoI, Zahidan",
+   "phone": "+98-54-33222337",
+   "mobile": "+98 936 368 3184",
+   "email": "hoc.zahidan@mea.gov.in"
+  },
+  {
+   "country": "Iraq",
+   "post": "EoI, Baghdad",
+   "phone": "+964 7719952627 +964771034006 +964 7736770321",
+   "mobile": "'+964 7719952627 +964 7710340061 +964 7736770321",
+   "email": "cons1.baghdad@mea.gov.in cons.baghdad@mea.gov.in visa.baghdad@mea.gov.in"
+  },
+  {
+   "country": "Iraq",
+   "post": "CGI, Erbil, IRQ02",
+   "phone": "No land line available in this Post",
+   "mobile": "+964- 7517408588",
+   "email": "welfare.erbil@mea.gov.in, cons.erbil@mea.gov.in"
+  },
+  {
+   "country": "Ireland",
+   "post": "EoI, Dublin",
+   "phone": "+353 0899680420",
+   "mobile": "+353 0899680420",
+   "email": "cons.dublin@mea.gov.in, visa.dublin@mea.gov.in"
+  },
+  {
+   "country": "Israel",
+   "post": "EoI, Tel Aviv",
+   "phone": "+972-54-439-7194",
+   "mobile": "+972542428378",
+   "email": "cons1.telaviv@mea.gov.in"
+  },
+  {
+   "country": "Italy",
+   "post": "EoI, Rome",
+   "phone": "+39-331 614 2085",
+   "mobile": "",
+   "email": "cons.rome@mea.gov.in"
+  },
+  {
+   "country": "Italy",
+   "post": "CGI, Milan",
+   "phone": "(0039) 0280 57 691",
+   "mobile": "",
+   "email": "cons.milan@mea.gov.in cons1.milan@mea.gov.in"
+  },
+  {
+   "country": "Jamaica",
+   "post": "HCI, Kingston",
+   "phone": "+18762798976",
+   "mobile": "+18762798976",
+   "email": "cons.kingston@mea.gov.in"
+  },
+  {
+   "country": "Japan",
+   "post": "EoI, Tokyo",
+   "phone": "+81-80-33015242",
+   "mobile": "+81-80-33015242",
+   "email": "sscons.tokyo@mea.gov.in, cons.tokyo@mea.gov.in"
+  },
+  {
+   "country": "Japan",
+   "post": "CGI, Osaka-Kobe",
+   "phone": "0081-6-6261-7299",
+   "mobile": "080-25515-7611, 080-2524-1798, 080-2524-1797",
+   "email": "consul.osakakobe@mea.gov.in cons.osakakobe@mea.gov.in admn.osakakobe@mea.gov.in"
+  },
+  {
+   "country": "Jordan",
+   "post": "EoI, Amman",
+   "phone": "00-962-6-4622098",
+   "mobile": "00-962-770422276",
+   "email": "cons.amman@mea.gov.in"
+  },
+  {
+   "country": "Kazakhstan",
+   "post": "RoI, Almaty",
+   "phone": "87471208048",
+   "mobile": "87471208048",
+   "email": "admn2.almaty@mea.gov.in"
+  },
+  {
+   "country": "Kazakhstan",
+   "post": "EoI, Astana",
+   "phone": "",
+   "mobile": "77012207603",
+   "email": "counsellor.astana@mea.gov.in"
+  },
+  {
+   "country": "Kenya",
+   "post": "HCI, Nairobi",
+   "phone": "",
+   "mobile": "+254-734916532",
+   "email": "cons.nairobi@mea.gov.in"
+  },
+  {
+   "country": "Kenya",
+   "post": "AHCI, Mombasa",
+   "phone": "+254-104077376",
+   "mobile": "",
+   "email": "hoc.mombasa@mea.gov.in"
+  },
+  {
+   "country": "Korea(DPR)",
+   "post": "EoI, Pyongyang",
+   "phone": "+850-2-3817215",
+   "mobile": "+850-1912504564",
+   "email": "hoc.pyongyang@mea.gov.in"
+  },
+  {
+   "country": "Korea Republic",
+   "post": "EoI, Seoul",
+   "phone": "02-792 4257 Extn: 102, 103",
+   "mobile": "010-9356 4188",
+   "email": "cons.seoul@mea.gov.in"
+  },
+  {
+   "country": "Kuwait",
+   "post": "EoI, Kuwait",
+   "phone": "22550171 / 22562037",
+   "mobile": "97295728 / 97291468",
+   "email": "labour.kuwait@mea.gov.in / cw1.kuwait@mea.gov.in"
+  },
+  {
+   "country": "Kyrgyzstan",
+   "post": "EoI, Bishkek",
+   "phone": "00-996-312-979256, 979257, 979258, 1. +996555719721, 2.+996702056346",
+   "mobile": "1.+996555710041(Emergency)",
+   "email": "1.cons.bishkek@mea.gov.in 2.com.bishkek@mea.gov.in"
+  },
+  {
+   "country": "Laos",
+   "post": "EoI, Vientiane",
+   "phone": "+856-21-352301, 353277, 352302",
+   "mobile": "+856-20-55536568",
+   "email": "cons.vientianne@mea.gov.in"
+  },
+  {
+   "country": "Latvia",
+   "post": "EOI Riga",
+   "phone": "+37167221210",
+   "mobile": "+37129140073",
+   "email": "cons.riga@mea.gov.in"
+  },
+  {
+   "country": "Lebanon",
+   "post": "EoI, Beirut",
+   "phone": "+961-1735847",
+   "mobile": "+961-70808683 & +961-76860128",
+   "email": "cons.beirut@mea.gov.in"
+  },
+  {
+   "country": "Libya",
+   "post": "EoI, Tripoli",
+   "phone": "+218 943992046",
+   "mobile": "+218 912146640",
+   "email": "cons.tripoli@mea.gov.in & hoc.tripoli@mea.gov.in"
+  },
+  {
+   "country": "Lithuania",
+   "post": "EoI, Vilnius",
+   "phone": "+370 5 264 0364",
+   "mobile": "+370 633 73087",
+   "email": "cons.vilnius@mea.gov.in"
+  },
+  {
+   "country": "Madagascar",
+   "post": "EoI, Antananarivo",
+   "phone": "+261-20-2223334, +261-20-2227156",
+   "mobile": "+261-333180001, +261-330111772",
+   "email": "cons.aanarivo@mea.gov.in"
+  },
+  {
+   "country": "Malawi",
+   "post": "HCI, Lilongwe",
+   "phone": "+265994964964 and ++265994965965",
+   "mobile": "+265994964964 and +265994965965",
+   "email": "cons.malawi@mea.gov.in"
+  },
+  {
+   "country": "Malaysia",
+   "post": "HCI, Kuala Lumpur",
+   "phone": "603-62052350",
+   "mobile": "011-37219570",
+   "email": "1. cons1.kl@mea.gov.in 2. cons2.kl@mea.gov.in"
+  },
+  {
+   "country": "Maldives",
+   "post": "HCI, Male",
+   "phone": "+960 4004176 + 960 4004177",
+   "mobile": "+960 7361452",
+   "email": "welfare.male@mea.gov.in"
+  },
+  {
+   "country": "Mali",
+   "post": "EoI, Bamako",
+   "phone": "+22320235420, +22320235421",
+   "mobile": "+22378486019, +22394793705",
+   "email": "cons.bamako@mea.gov.in; hoc.bamako@me.gov.in"
+  },
+  {
+   "country": "Malta",
+   "post": "HCI, Valletta",
+   "phone": "(1) +356 21480414 (2) +356 21480417",
+   "mobile": "(1) +356 79010098 (2) +356 79097817",
+   "email": "(1) hoc.valletta@mea.gov.in (2) attache.valletta@mea.gov.in"
+  },
+  {
+   "country": "Mauritius",
+   "post": "HCI, Port Louis",
+   "phone": "1. +230 52510582 2. +230 59448209",
+   "mobile": "1. +230 52510582 2. +230 59448209",
+   "email": "attcons.portlouis@mea.gov.in"
+  },
+  {
+   "country": "Mexico",
+   "post": "EoI, Mexico City",
+   "phone": "+521-553110150 Ext- 124,108,and 119",
+   "mobile": "+521-5548477539",
+   "email": "cons.mexico@mea.gov.in"
+  },
+  {
+   "country": "Mongolia",
+   "post": "EoI, Ulaanbaatar",
+   "phone": "+976-11-329528",
+   "mobile": "+976-94616020",
+   "email": "cons.ulaan@mea.gov.in"
+  },
+  {
+   "country": "Morocco",
+   "post": "EoI, Rabat",
+   "phone": "+212-537635801, +212-537635802",
+   "mobile": "+212-661297491, +212-6608084573 (for assistance in French and Arabic languages",
+   "email": "cons.rabat@mea.gov.in"
+  },
+  {
+   "country": "Mozambique",
+   "post": "HCI, Maputo",
+   "phone": "(+258) 21-485887",
+   "mobile": "(+258) 870087401",
+   "email": "cons.maputo@mea.gov.in"
+  },
+  {
+   "country": "Myanmar",
+   "post": "CGI, Mandalay",
+   "phone": "+95-02-2847890",
+   "mobile": "+95-9977704402 +95-9942459995",
+   "email": "hoc.mandalay@mea.gov.in cons.mandalay@mea.gov.in"
+  },
+  {
+   "country": "Myanmar",
+   "post": "CGI, Sittwe",
+   "phone": "+95-43-2022918/19",
+   "mobile": "(1) +95-09250954556 (2) +95-09262555615",
+   "email": "(1) cg.sittwe@mea.gov.in, (2) hoc.sittwe@mea.gov.in"
+  },
+  {
+   "country": "Myanmar",
+   "post": "EoI, Yangon",
+   "phone": "0095-1391219",
+   "mobile": "+95-95419602",
+   "email": "cons.yangon@mea.gov.in"
+  },
+  {
+   "country": "Namibia",
+   "post": "HCI, Windhoek",
+   "phone": "+264811455697",
+   "mobile": "+264811455697",
+   "email": "cons.windhoek@mea.gov.in"
+  },
+  {
+   "country": "Nepal",
+   "post": "CGI, Birganj",
+   "phone": "051-532244",
+   "mobile": "+977-9855036213",
+   "email": "cons.birgunj@mea.gov.in"
+  },
+  {
+   "country": "Nepal",
+   "post": "EoI, Kathmandu",
+   "phone": "-",
+   "mobile": "1) 009779851155007 2) 009779851107021 3)00977 9851107022",
+   "email": "sscons.kathmandu@mea.gov.in"
+  },
+  {
+   "country": "Netherlands",
+   "post": "EoI, The Hague",
+   "phone": "+31 70 3106310",
+   "mobile": "31643743800",
+   "email": "ccons.thehague@mea.gov.in & consular.thehague@mea.gov.in"
+  },
+  {
+   "country": "New Zealand",
+   "post": "HCI, Wellington",
+   "phone": "00-64-4736390",
+   "mobile": "00-64-21539817",
+   "email": "cons.wellington@mea.gov.in; visa.wellington@mea.gov.in; pcc.wellington@mea.gov.in; passport.wellington@mea.gov.in; oci.wellington@mea.gov.in"
+  },
+  {
+   "country": "Niger",
+   "post": "EoI, Niamey",
+   "phone": "+227-20370109",
+   "mobile": "+227-99759975",
+   "email": "cons.niamey@mea.gov.in"
+  },
+  {
+   "country": "Nigeria",
+   "post": "HCI, Abuja",
+   "phone": "-295025716",
+   "mobile": "+234-9070343860",
+   "email": "cons.abuja@mea.gov.in"
+  },
+  {
+   "country": "Nigeria",
+   "post": "CGI, Lagos",
+   "phone": "",
+   "mobile": "",
+   "email": "cons.lagos@mea.gov.in"
+  },
+  {
+   "country": "Norway",
+   "post": "EoI, Oslo",
+   "phone": "a)+47 91396687 b)+47 92952877 c)+47 97346211",
+   "mobile": "a)+47 91396687 b)+47 92952877 c)+47 97346211",
+   "email": "a)cons.oslo@mea.gov.in b)visa.oslo@mea.gov.in c)pscons.oslo@mea.gov.in"
+  },
+  {
+   "country": "Oman",
+   "post": "EoI, Muscat",
+   "phone": "a)+968 24684566 b) +968 24684544 c) +968 24684588 d) +968 24684522",
+   "mobile": "a) +968 95680765 b) +968 24684544 c) +968 96530059 d) +968 97844837",
+   "email": "a) fscw.muscat@mea.gov.ib b) sscons.muscat@mea.gov.in c) cons.muscat@mea.gov.in d) cw.muscat@mea.gov.in"
+  },
+  {
+   "country": "Pakistan",
+   "post": "HCI, Islamabad",
+   "phone": "(a) +92-51-2833266 (b) +92-51-2833278",
+   "mobile": "(a) +923008543037 (b) +923028543676",
+   "email": "(a) cons2.islamabad@mea.gov.in (b) cons.islamabad@mea.gov.in"
+  },
+  {
+   "country": "Palestine",
+   "post": "RoI, Ramallah",
+   "phone": "+970 592916418",
+   "mobile": "+970 592916418",
+   "email": "hoc.ramallah@mea.gov.in"
+  },
+  {
+   "country": "Panama",
+   "post": "EoI, Panama",
+   "phone": "(a) 00507-2691163 (b) 00507-2692792",
+   "mobile": "(a) 00-507-62120635 (b) 00-507-62721640",
+   "email": "(a) cons.panama@mea.gov.in (b) hoc.panama@mea.gov.in"
+  },
+  {
+   "country": "Papua New Guini",
+   "post": "HCI, Port Moresby",
+   "phone": "00675-3214291",
+   "mobile": "00675-78264633",
+   "email": "cons.pmoresby@mea.gov.in"
+  },
+  {
+   "country": "Peru",
+   "post": "EoI, Lima",
+   "phone": "(00-51) 460 2289",
+   "mobile": "00 51 943510962",
+   "email": "cons.lima@mea.gov.in"
+  },
+  {
+   "country": "Philippines",
+   "post": "EoI, Manila",
+   "phone": "(02)8430101",
+   "mobile": "0063-9477836524",
+   "email": "sscons.manila@mea.gov.in, cons.manila@mea.gov.in"
+  },
+  {
+   "country": "Poland",
+   "post": "warsaw, E/I",
+   "phone": "0048-225400008",
+   "mobile": "0048-606700105",
+   "email": "cons.warsaw@mea.gov.in"
+  },
+  {
+   "country": "Portugal",
+   "post": "EoI, Lisbon",
+   "phone": "00351-21 3041090",
+   "mobile": "00351 916653752",
+   "email": "conspassport.lisbon@mea.gov.in (for passport), visa.lisbon@mea.gov.in (for visa), oci.lisbon@mea.gov.in( for OCI) , and cons.lisbon@mea.gov.in"
+  },
+  {
+   "country": "Qatar",
+   "post": "EoI, Doha",
+   "phone": "CONSULAR- 00974 44255716, LABOUR- 00974 44255714",
+   "mobile": "CONSULAR- 0097433872462, LABOUR-00974 55097295",
+   "email": "cons.doha@mea.gov.in labour.doha@mea.gov.in"
+  },
+  {
+   "country": "Rawanda",
+   "post": "HCI, Kigali",
+   "phone": "+250737310020",
+   "mobile": "+250737310020",
+   "email": "cons.kigali@mea.gov.in"
+  },
+  {
+   "country": "Republic of CONGO",
+   "post": "EoI, Brazzaville",
+   "phone": "",
+   "mobile": "+242 05 203 33 03 +242 05 203 33 05",
+   "email": "admn.brazzaville@mea.gov.in cons.brazzaville@mea.gov.in"
+  },
+  {
+   "country": "Romania",
+   "post": "EoI, Bucharest",
+   "phone": "",
+   "mobile": "40748481111",
+   "email": "cons1.bucharest@mea.gov.in, cons.bucharest@mea.gov.in"
+  },
+  {
+   "country": "Russia",
+   "post": "EoI, Moscow",
+   "phone": "+7 965 277 3414",
+   "mobile": "+7 965 277 3414",
+   "email": "cons.moscow@mea.gov.in"
+  },
+  {
+   "country": "Russia",
+   "post": "CGI, St. Petersburg",
+   "phone": "+7 812 6407222",
+   "mobile": "+ 7 9111772281",
+   "email": "cons.spburg@mea.gov.in"
+  },
+  {
+   "country": "Russia",
+   "post": "CGI, Vladivostok",
+   "phone": "79841881090",
+   "mobile": "79146520152",
+   "email": "hoc.vladi@mea.gov.in"
+  },
+  {
+   "country": "Sao Tome",
+   "post": "EOI, Sao Tome",
+   "phone": "00239 - 2221184",
+   "mobile": "00239 - 9888893",
+   "email": "admn.saotome@mea.gov.in"
+  },
+  {
+   "country": "Saudi Arabia",
+   "post": "EoI, Riyadh",
+   "phone": "8002471234(when callinng from abroad: C+966-11-4884697)",
+   "mobile": "+966-54-2126748",
+   "email": "cw.riyadh@mea.gov.in and cons.riyadh@mea.gov.in"
+  },
+  {
+   "country": "Saudi Arabia",
+   "post": "CGI, Jeddah",
+   "phone": "00966126648660/ 00966122614093",
+   "mobile": "+966 556122301",
+   "email": "vccw.jeddah@mea.gov.in"
+  },
+  {
+   "country": "Senegal",
+   "post": "EoI, Dakar",
+   "phone": "+221 775295091",
+   "mobile": "+221 77529591",
+   "email": "cons.dakar@mea.gov.in"
+  },
+  {
+   "country": "Serbia",
+   "post": "EoI, Belgrade",
+   "phone": "+381 11 3674201/09",
+   "mobile": "+381 62 672038",
+   "email": "cons.belgrade@mea.gov.in"
+  },
+  {
+   "country": "Seychelles",
+   "post": "HCI, Victoria (Mahe)",
+   "phone": "+248 4674120",
+   "mobile": "+248 2815777",
+   "email": "con.mahe@mea.gov.in"
+  },
+  {
+   "country": "Singapore",
+   "post": "HCI, Singapore",
+   "phone": "+65 62382541",
+   "mobile": "+65 91729803",
+   "email": "cons.singapore@mea.gov.in"
+  },
+  {
+   "country": "Slovenia Republic",
+   "post": "EoI, Ljubljana",
+   "phone": "+386-1-5133120 (during office hours only)",
+   "mobile": "+386 30641313",
+   "email": "cons.ljubljana@mea.gov.in"
+  },
+  {
+   "country": "Slovak Republic",
+   "post": "EoI, Bratislava",
+   "phone": "+421 2 5296 2915 (office hours only)",
+   "mobile": "+421 904 482 566",
+   "email": "cons.bratislava@mea.gov.in"
+  },
+  {
+   "country": "South Africa",
+   "post": "HCI, Pretoria",
+   "phone": "",
+   "mobile": "027-(0)727509167",
+   "email": "admin.pretoria@mea.gov.in, cons.pretoria@mea.gov.in"
+  },
+  {
+   "country": "South Africa",
+   "post": "CGI, Cape Town",
+   "phone": "",
+   "mobile": "0027832976177",
+   "email": "cons.capetown@mea.gov.in"
+  },
+  {
+   "country": "South Africa",
+   "post": "CGI, Durban",
+   "phone": "0027 313350300",
+   "mobile": "0027 (0)648800086",
+   "email": "cpv.durban@mea.gov.in"
+  },
+  {
+   "country": "South Africa",
+   "post": "CGI, Johannesburg",
+   "phone": "+27 11 5819800",
+   "mobile": "+27663036144 +27716764230",
+   "email": "Cons.jburg@mea.gov.in vccons.jburg@mea.gov.in"
+  },
+  {
+   "country": "South Sudan",
+   "post": "EoI, Juba",
+   "phone": "+211-922000188",
+   "mobile": "+211-925502025",
+   "email": "admn.juba@mea.gov.in, hoc.juba@mea.gov.in"
+  },
+  {
+   "country": "Spain",
+   "post": "EoI, Madrid",
+   "phone": "+34 632813288",
+   "mobile": "+34 632813288",
+   "email": "cons.madrid@mea.gov.in, visa.madrid@mea.gov.in, passport.madrid@mea.gov.in"
+  },
+  {
+   "country": "Sri Lanka",
+   "post": "HCI, Colombo",
+   "phone": "Emergency - 0094-773727832",
+   "mobile": "SS (Cons)-0094-772234182 & Attache (Visa) - 0094-772961034",
+   "email": "cons2.colombo@mea.gov.in"
+  },
+  {
+   "country": "Sri Lanka",
+   "post": "CGI, Hambantota",
+   "phone": "1. 0094-47-2222507 2. 0094-47-2222509",
+   "mobile": "1. 0094-773868443 2. 0094-777901513",
+   "email": "1. hoc.hambantota@mea.gov.in 2. cons.hambantota@mea.gov.in"
+  },
+  {
+   "country": "Sri Lanka",
+   "post": "CGI, Jaffna",
+   "phone": "0094212219085, 0094212219672, 0094212220995",
+   "mobile": "+94 773238986 +94 769277778 +94 764354328",
+   "email": "cons.jaffna@mea.gov.in"
+  },
+  {
+   "country": "Sri Lanka",
+   "post": "AHCI, Kandy",
+   "phone": "0094812223777 0094812222652 (Extn.No.16) 0094812223777 0094812222652 (Extn No.32)",
+   "mobile": "0094715313088 0094702088887",
+   "email": "cons.kandy@mea.gov.in"
+  },
+  {
+   "country": "Sudan",
+   "post": "EoI, Khartoum",
+   "phone": "+2491 8357 4001 / 2 Extn 108",
+   "mobile": "+249-921917471",
+   "email": "cons.khartoum@mea.gov.in"
+  },
+  {
+   "country": "Suriname",
+   "post": "EoI, Paramaribo",
+   "phone": "+597 498344 (during office hours)",
+   "mobile": "+597 7230004(24x7)",
+   "email": "consular.paramaribo@mea.gov.in"
+  },
+  {
+   "country": "Sweden",
+   "post": "EoI, Stockholm",
+   "phone": "+468107008 (during office hours)",
+   "mobile": "+46734844992 (24x7)",
+   "email": "hoc.stockholm@mea.gov.in"
+  },
+  {
+   "country": "Switzerland",
+   "post": "EoI, Berne",
+   "phone": "",
+   "mobile": "+41 767763688",
+   "email": "cons.berne@mea.gov.in"
+  },
+  {
+   "country": "Switzerland",
+   "post": "CGI, Geneva",
+   "phone": "229068686",
+   "mobile": "+41 789043873",
+   "email": "cg.geneva@mea.gov.in"
+  },
+  {
+   "country": "Syria",
+   "post": "EoI, Damascus",
+   "phone": "+963 11 3347351/52/900",
+   "mobile": "+963 0 993385973",
+   "email": "hoc.damascus@mea.gov.in"
+  },
+  {
+   "country": "Taiwan",
+   "post": "India Taipei Association",
+   "phone": "",
+   "mobile": "+886 963572079",
+   "email": "cons.ita@mea.gov.in"
+  },
+  {
+   "country": "Tajikistan",
+   "post": "EoI, Dushanbe",
+   "phone": "(i) +992935710262 (ii) +992-935455010",
+   "mobile": "(i) +992935710262 (ii) +992-935455010",
+   "email": "cons.dushanbe@mea.gov.in"
+  },
+  {
+   "country": "Tanzania",
+   "post": "HCI, Dar-es-Salaam",
+   "phone": "(+255-22) 2113079",
+   "mobile": "(i) 0783344840 (ii)0783344850",
+   "email": "fscons.de salaam@ mea.gov.in"
+  },
+  {
+   "country": "Tanzania",
+   "post": "CGI, Zanzibar",
+   "phone": "(+255-24) 2232711 / 2230720",
+   "mobile": "+255-754540949",
+   "email": "hoc.zanzibar@mea.gov.in"
+  },
+  {
+   "country": "Thailand",
+   "post": "EoI, Bangkok",
+   "phone": "66618819218",
+   "mobile": "66618819218",
+   "email": "cons.bangkok@mea.gov.in, attcons.bangkok@mea.gov.in"
+  },
+  {
+   "country": "Thailand",
+   "post": "CGI, Chiangmai",
+   "phone": "(i) +660812876117 (ii) +660932693346",
+   "mobile": "(i) +660812876117 (ii) +660932693346",
+   "email": "cons.chiangmai@mea.gov.in"
+  },
+  {
+   "country": "Trinidad & Tobako",
+   "post": "HCI, Port of Spain",
+   "phone": "001 8682933296",
+   "mobile": "001 8682933296",
+   "email": "cons.pospain@mea.gov.in"
+  },
+  {
+   "country": "Tunisia",
+   "post": "EoI, Tunis",
+   "phone": "216 71787819",
+   "mobile": "216 97849355",
+   "email": "cons.tunis@mea.gov.in"
+  },
+  {
+   "country": "Turkey",
+   "post": "EOI,Ankara",
+   "phone": "0090-4382195",
+   "mobile": "0090-5354904071",
+   "email": "cons.ankara@mea.gov.in cons2.ankara@mea.gov.in"
+  },
+  {
+   "country": "Turkey",
+   "post": "CGI, Istanbul",
+   "phone": "0090212-2910942",
+   "mobile": "+905412385632",
+   "email": "visa.istanbul@mea.gov.in"
+  },
+  {
+   "country": "Turkmenistan",
+   "post": "EoI, Ashgabat",
+   "phone": "99312453864",
+   "mobile": "99363485437",
+   "email": "cons.ashgabat@mea.gov.in"
+  },
+  {
+   "country": "United Arab Emirates",
+   "post": "EoI, Abu Dhabi",
+   "phone": "97124492700",
+   "mobile": "",
+   "email": "1.ca.abudhabi@mea.gov.in 2. attachecons.abudhabi@mea.gov.in"
+  },
+  {
+   "country": "United Arab Emirates",
+   "post": "CGI, Dubai",
+   "phone": "80046342",
+   "mobile": "+971 54 3090571",
+   "email": "pbsk.dubai@mea.gov.in"
+  },
+  {
+   "country": "United Kingdom",
+   "post": "HCI, London",
+   "phone": "+44-2086295950",
+   "mobile": "+447768765035 & +44-7739363521",
+   "email": "inf.london@mea.gov.in"
+  },
+  {
+   "country": "United Kingdom",
+   "post": "CGI, Birmingham",
+   "phone": "+44 7405158288",
+   "mobile": "+44 7424545269",
+   "email": "inf.birmingham@mea.gov.in"
+  },
+  {
+   "country": "United Kingdom",
+   "post": "CGI, Edinburgh",
+   "phone": "+441312292144",
+   "mobile": "+447983029591",
+   "email": "VISA.EDINBURGH@MEA.GOV.IN"
+  },
+  {
+   "country": "United States of America",
+   "post": "CGI, Atlanta",
+   "phone": "+14048352726",
+   "mobile": "+1-404-910-7919",
+   "email": "cons.atlanta@mea.gov.in, pol.atlanta@mea.gov.in"
+  },
+  {
+   "country": "United States of America",
+   "post": "CGI, Boston",
+   "phone": "+1 857-308-7144",
+   "mobile": "+1 857-308-7144",
+   "email": "cons.boston@mea.gov.in"
+  },
+  {
+   "country": "United States of America",
+   "post": "CGI, Chicago",
+   "phone": "+1-312-753-8530",
+   "mobile": "+1-312-753-8530",
+   "email": "cons.chicago@mea.gov.in hoc.chicago@mea.gov.in"
+  },
+  {
+   "country": "United States of America",
+   "post": "CGI, Houston",
+   "phone": "+ 1 713 626 2148",
+   "mobile": "+ 832 283 1568",
+   "email": "hoc.houston@mea.gov.in, cons.houston@mea.gov.in"
+  },
+  {
+   "country": "United States of America",
+   "post": "New york,CGI",
+   "phone": "9178157066",
+   "mobile": "9178157066",
+   "email": "cons.newyork@mea.gov.in"
+  },
+  {
+   "country": "United States of America",
+   "post": "CGI, San Francisco",
+   "phone": "+1 415 483 6629",
+   "mobile": "+1 415 483 6629",
+   "email": "dcg.sf@mea.gov.in"
+  },
+  {
+   "country": "United States of America",
+   "post": "EoI, Washington",
+   "phone": "2029399845",
+   "mobile": "2028566945",
+   "email": "fscpv.washington@mea.gov.in"
+  },
+  {
+   "country": "Uganda",
+   "post": "HCI, Kampala",
+   "phone": "(+256-759207134",
+   "mobile": "+256-759207102",
+   "email": "cons.kampala@mea.gov.in"
+  },
+  {
+   "country": "Ukraine",
+   "post": "EoI, Kyiv",
+   "phone": "(+380 44) 468-6661, 468-6219",
+   "mobile": "",
+   "email": "cons1.kyiv@mea.gov.in, cons.kyiv@mea.gov.in"
+  },
+  {
+   "country": "Uzbekistan",
+   "post": "EoI, Tashkent",
+   "phone": "",
+   "mobile": "+998-933875242",
+   "email": "cons.tashkent@mea.gov.in"
+  },
+  {
+   "country": "Venezuela",
+   "post": "EoI, Caracas",
+   "phone": "+58-212-2861360",
+   "mobile": "+58-412-9584288",
+   "email": "cons.caracas@mea.gov.in"
+  },
+  {
+   "country": "Vietnam",
+   "post": "EoI, Hanoi",
+   "phone": "+842436330536 - Ext-149 +842436330536",
+   "mobile": "84948853067",
+   "email": "pptvisa.hanoi@mea.gov.in"
+  },
+  {
+   "country": "Vietnam",
+   "post": "CGI, Ho Chi Minh City",
+   "phone": "+84-2837442400",
+   "mobile": "+84-917180776",
+   "email": "cons.hcm@mea.gov.in"
+  },
+  {
+   "country": "Zambia",
+   "post": "HCI, Lusaka",
+   "phone": "00260 211253209",
+   "mobile": "00260 978777048",
+   "email": "cons.lusaka@mea.gov.in"
+  },
+  {
+   "country": "Zimbabwe",
+   "post": "EoI, Harare",
+   "phone": "00263-242795955/56",
+   "mobile": "00263-772821979",
+   "email": "cons.harare@mea.gov.in"
+  }
+ ]
+}
