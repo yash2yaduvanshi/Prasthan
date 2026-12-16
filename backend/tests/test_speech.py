@@ -56,7 +56,8 @@ def test_silence_says_so(client):
     assert (reply.status_code, reply.json()["detail"]) == (422, "no_speech")
 
 
-@pytest.mark.parametrize("data,code", [(b"not a sound", "bad_recording"), (silence(1, 8000), "bad_recording"), (silence(121), "too_long")])
+@pytest.mark.parametrize("data,code", [(b"not a sound", "bad_recording"), (silence(1, 8000), "bad_recording"), (silence(121), "too_long")],
+                         ids=["not-sound", "wrong-rate", "too-long"])  # the default id would hold the whole recording
 def test_bad_recordings_are_refused(client, data, code):
     reply = client.post("/api/speech", files={"file": ("v.wav", data)}, data={"lang": "en"})
     assert (reply.status_code, reply.json()["detail"]) == (422, code)
