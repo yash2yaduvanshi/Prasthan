@@ -1,20 +1,29 @@
-import type { Alarm, JourneyEvent, Lang, Status } from "./api";
+import type { Alarm, JourneyEvent, Lang, Report, Status } from "./api";
 
 const en = {
   nav: { check: "Check an offer", journey: "Start a journey", help: "Get help" },
-  board: { title: "Check a job abroad before you pay or fly", foot: (n: string, d: string) => `${n} licensed agents on record, government list of ${d}` },
+  home: {
+    title: "Check a job abroad before you pay or fly",
+    lead: "Paste the message you got. We compare it with government records and show you what doesn't match.",
+    facts: (n: string, d: string): [string, string][] => [
+      ["Agent licence", `Checked against ${n} active agents on the government list of ${d}`],
+      ["Fees", "An agent may charge you at most ₹30,000 plus GST"],
+      ["Visa and route", "We flag tourist visas and risky border crossings"],
+      ["Your journey", "Check-ins tell your family if something goes wrong"],
+    ],
+  },
   form: {
     label: "Paste the job message",
     placeholder: "Paste the WhatsApp message, email or offer letter here",
-    file: "Add a photo, screenshot or PDF", fileAdded: "Remove file",
+    file: "Photo or PDF", fileAdded: "Remove file",
     submit: "Check this offer", busy: "Reading and checking…", photo: (p: number) => `Reading the photo… ${p}%`, photoFailed: "We couldn't read this photo. Try a clearer one, or paste the message.", heard: "Check that we heard you correctly, then press the button below.",
     privacy: "We don't save your offer. It is deleted as soon as the check ends.",
-    samples: "No message to hand? Try a made-up one:",
+    drop: "Drop the file here", samples: "Try a made-up example",
     sampleNames: ["Marketing job in Bangkok", "Nurse job in Riyadh", "Message in Hindi"],
     empty: "Paste the message or add a file first.",
   },
   voice: {
-    speak: { hi: "Speak in Hindi", en: "Speak in English" }, asking: "Allow the microphone in your browser…",
+    speak: { hi: "Speak in Hindi", en: "Speak in English" }, short: { hi: "Hindi", en: "English" }, asking: "Allow the microphone in your browser…",
     listening: { hi: "Listening. Speak in Hindi.", en: "Listening. Speak in English." }, hint: "The bar moves when we hear you. We turn your voice into text on our server and don't save it.",
     done: "Done speaking", cancel: "Cancel", reading: "Turning your voice into text…",
     silent: "The microphone is on, but no sound reached us. Check that it isn't muted and that the right microphone is selected.",
@@ -32,7 +41,9 @@ const en = {
   },
   report: {
     back: "Check another offer", says: "The offer says", source: "Source", checkedWith: (d: string) => `Agent list dated ${d}`,
-    lamp: "The green lamp never lights here. No app can promise that an offer is safe.",
+    lamp: "Green never lights. No app can promise that an offer is safe.",
+    signal: { stop: "Stop", ask: "Caution", continue: "Go carefully", not_enough: "Not enough to check" } as Record<Report["decision"], string>,
+    moneyAsked: "Money asked", noFee: "No fee", found: "What we found", showAll: "Show all details", hideAll: "Hide details", correct: "Correct these details", close: "Close",
     groups: { contradicted: "Doesn't match", warning: "Needs an answer", unchecked: "Still to check", verified: "Matches the record" } as Record<Status, string>,
     askTitle: "Send these questions", askLead: "A real recruiter can answer all of them.", copy: "Copy", copied: "Copied", whatsapp: "Open in WhatsApp",
     readTitle: "What we read", readLead: "Fix anything we got wrong, then check again.", again: "Check again",
@@ -103,15 +114,24 @@ const en = {
 
 const hi: typeof en = {
   nav: { check: "ऑफ़र जाँचें", journey: "यात्रा शुरू करें", help: "मदद लें" },
-  board: { title: "विदेश की नौकरी जाँचें, फिर पैसे दें या उड़ान भरें", foot: (n, d) => `${n} लाइसेंस वाले एजेंट दर्ज, ${d} की सरकारी सूची` },
+  home: {
+    title: "विदेश की नौकरी जाँचें, फिर पैसे दें या उड़ान भरें",
+    lead: "मिला हुआ मैसेज पेस्ट करें। हम उसे सरकारी रिकॉर्ड से मिलाकर बताते हैं कि क्या मेल नहीं खाता।",
+    facts: (n, d) => [
+      ["एजेंट का लाइसेंस", `${d} की सरकारी सूची के ${n} चालू एजेंटों से मिलान`],
+      ["फ़ीस", "एजेंट ज़्यादा से ज़्यादा ₹30,000 + GST ले सकता है"],
+      ["वीज़ा और रास्ता", "टूरिस्ट वीज़ा और ख़तरनाक सीमा वाले रास्ते पर चेतावनी"],
+      ["आपकी यात्रा", "कुछ गड़बड़ हो तो चेक-इन से परिवार को पता चलता है"],
+    ],
+  },
   form: {
     label: "नौकरी का मैसेज यहाँ डालें", placeholder: "WhatsApp मैसेज, ईमेल या ऑफ़र लेटर यहाँ पेस्ट करें",
-    file: "फ़ोटो, स्क्रीनशॉट या PDF जोड़ें", fileAdded: "फ़ाइल हटाएँ",
+    file: "फ़ोटो या PDF", fileAdded: "फ़ाइल हटाएँ",
     submit: "यह ऑफ़र जाँचें", busy: "पढ़ और जाँच रहे हैं…", photo: (p) => `फ़ोटो पढ़ रहे हैं… ${p}%`, photoFailed: "यह फ़ोटो पढ़ी नहीं गई। साफ़ फ़ोटो जोड़ें या मैसेज पेस्ट करें।", heard: "देख लें कि हमने सही सुना, फिर नीचे का बटन दबाएँ।", privacy: "हम आपका ऑफ़र सेव नहीं करते। जाँच पूरी होते ही हट जाता है।",
-    samples: "मैसेज पास नहीं है? बनाया हुआ उदाहरण आज़माएँ:", sampleNames: ["बैंकॉक में मार्केटिंग", "रियाद में नर्स", "हिन्दी मैसेज"], empty: "पहले मैसेज पेस्ट करें या फ़ाइल जोड़ें।",
+    drop: "फ़ाइल यहाँ छोड़ें", samples: "बनाया हुआ उदाहरण आज़माएँ", sampleNames: ["बैंकॉक में मार्केटिंग", "रियाद में नर्स", "हिन्दी मैसेज"], empty: "पहले मैसेज पेस्ट करें या फ़ाइल जोड़ें।",
   },
   voice: {
-    speak: { hi: "हिन्दी में बोलें", en: "अंग्रेज़ी में बोलें" }, asking: "ब्राउज़र में माइक्रोफ़ोन की अनुमति दें…",
+    speak: { hi: "हिन्दी में बोलें", en: "अंग्रेज़ी में बोलें" }, short: { hi: "हिन्दी", en: "अंग्रेज़ी" }, asking: "ब्राउज़र में माइक्रोफ़ोन की अनुमति दें…",
     listening: { hi: "सुन रहे हैं। हिन्दी में बोलें।", en: "सुन रहे हैं। अंग्रेज़ी में बोलें।" }, hint: "आवाज़ आने पर पट्टी हिलती है। हम आवाज़ को अपने सर्वर पर टेक्स्ट में बदलते हैं और सेव नहीं करते।",
     done: "बोल चुके", cancel: "रद्द करें", reading: "आवाज़ को टेक्स्ट में बदल रहे हैं…",
     silent: "माइक्रोफ़ोन चालू है, पर आवाज़ नहीं आई। देखें कि वह म्यूट न हो और सही माइक्रोफ़ोन चुना हो।",
@@ -129,7 +149,9 @@ const hi: typeof en = {
   },
   report: {
     back: "दूसरा ऑफ़र जाँचें", says: "ऑफ़र में लिखा है", source: "स्रोत", checkedWith: (d) => `${d} की एजेंट सूची`,
-    lamp: "यहाँ हरी बत्ती कभी नहीं जलती। कोई ऐप वादा नहीं कर सकता कि ऑफ़र सुरक्षित है।",
+    lamp: "हरी बत्ती कभी नहीं जलती। कोई ऐप वादा नहीं कर सकता कि ऑफ़र सुरक्षित है।",
+    signal: { stop: "रुकें", ask: "सावधान", continue: "सँभलकर बढ़ें", not_enough: "जानकारी कम है" },
+    moneyAsked: "माँगे गए पैसे", noFee: "कोई फ़ीस नहीं", found: "हमें क्या मिला", showAll: "पूरी जानकारी दिखाएँ", hideAll: "जानकारी छिपाएँ", correct: "यह जानकारी ठीक करें", close: "बंद करें",
     groups: { contradicted: "मेल नहीं खाता", warning: "जवाब चाहिए", unchecked: "जाँचना बाक़ी", verified: "रिकॉर्ड से मिलता है" },
     askTitle: "ये सवाल भेजें", askLead: "असली भर्ती करने वाला इन सबका जवाब दे सकता है।", copy: "कॉपी करें", copied: "कॉपी हो गया", whatsapp: "WhatsApp में खोलें",
     readTitle: "हमने क्या पढ़ा", readLead: "कुछ ग़लत हो तो ठीक करें, फिर दोबारा जाँचें।", again: "दोबारा जाँचें", text: "पढ़ा हुआ टेक्स्ट देखें",

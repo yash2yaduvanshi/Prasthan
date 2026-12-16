@@ -1,8 +1,8 @@
 import { useRef, useState, type FormEvent } from "react";
 import { api, type Agent, type CheckResult, type Claims, type Report } from "../api";
 import { readPhoto } from "../photo";
-import { SAMPLES, strings } from "../strings";
-import { ErrorNote, Field, errorText, formatDate, locale, useApp } from "../ui";
+import { SAMPLES } from "../strings";
+import { ErrorNote, Field, Icon, errorText, formatDate, locale, useApp } from "../ui";
 import { Voice } from "../Voice";
 import { ReportView } from "./Report";
 
@@ -15,6 +15,7 @@ export function CheckPage({ onOffer }: { onOffer: (offer: { claims: Claims; repo
   const [result, setResult] = useState<CheckResult | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [heard, setHeard] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
 
   async function run(value: string, upload: File | null) {
@@ -47,39 +48,57 @@ export function CheckPage({ onOffer }: { onOffer: (offer: { claims: Claims; repo
       onChange={(claims, report) => { setResult({ ...result, claims, report }); onOffer({ claims, report }); }} />;
   }
 
+  const addFile = (files: FileList | null) => {
+    const found = Array.from(files ?? []).find((f) => /^image\/|pdf|wordprocessingml|^text\//.test(f.type) || /\.(docx|txt)$/i.test(f.name));
+    if (found) { setFile(found); setError(""); }
+    return !!found;
+  };
+  const icons = ["licence", "money", "route", "people"] as const;
+
   return (
     <div className="check">
-      <div className="platform">
-        <div className="board">
-          <p className="second" lang={lang === "en" ? "hi" : "en"}>{strings[lang === "en" ? "hi" : "en"].board.title}</p>
-          <h1>{s.board.title}</h1>
-          <p>{meta ? s.board.foot(meta.agents.toLocaleString(locale(lang)), formatDate(meta.as_on, lang)) : " "}</p>
-        </div>
-        <div className="posts" aria-hidden="true"><i /><i /></div>
+      <div className="intro">
+        <h1>{s.home.title}</h1>
+        <p className="lead">{s.home.lead}</p>
       </div>
 
-      <form className="sheet offer-form" onSubmit={(e: FormEvent) => { e.preventDefault(); void run(text, file); }}>
+      <form className="card offer-form" onSubmit={(e: FormEvent) => { e.preventDefault(); void run(text, file); }}>
         <Field label={s.form.label}>
-          {(id) => <textarea id={id} rows={7} value={text} placeholder={s.form.placeholder} maxLength={20000} onChange={(e) => setText(e.target.value)} />}
+          {(id) => (
+            <div className={dragging ? "composer dragging" : "composer"}
+              onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)}
+              onDrop={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); addFile(e.dataTransfer.files); } setDragging(false); }}>
+              <textarea id={id} rows={7} value={text} placeholder={dragging ? s.form.drop : s.form.placeholder} maxLength={20000}
+                onPaste={(e) => { if (e.clipboardData.files.length && addFile(e.clipboardData.files)) e.preventDefault(); }}
+                onChange={(e) => setText(e.target.value)} />
+              {file && <p className="file"><Icon name="photo" /><span>{file.name}</span><button type="button" className="text-button" onClick={() => setFile(null)}>{s.form.fileAdded}</button></p>}
+              <div className="toolbar">
+                <input ref={picker} type="file" hidden accept="image/*,.pdf,.docx,.txt" onChange={(e) => { addFile(e.target.files); e.target.value = ""; }} />
+                {!file && <button type="button" className="tool" onClick={() => picker.current?.click()}><Icon name="photo" />{s.form.file}</button>}
+                <Voice disabled={busy} onError={setError} onText={(words) => { setText((t) => (t.trim() ? t.trim() + "\n" : "") + words); setHeard(true); }} />
+              </div>
+            </div>
+          )}
         </Field>
-        <div className="tools">
-          <input ref={picker} type="file" hidden accept="image/*,.pdf,.docx,.txt" onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = ""; }} />
-          {file
-            ? <span className="file">{file.name} <button type="button" className="text-button" onClick={() => setFile(null)}>{s.form.fileAdded}</button></span>
-            : <button type="button" className="button quiet" onClick={() => picker.current?.click()}>{s.form.file}</button>}
-          <Voice disabled={busy} onError={setError} onText={(words) => { setText((t) => (t.trim() ? t.trim() + "\n" : "") + words); setHeard(true); }} />
-        </div>
-        {heard && text && <p role="status">{s.form.heard}</p>}
+        {heard && text && <p className="note" role="status">{s.form.heard}</p>}
         <ErrorNote text={error} />
-        <button className="button main" disabled={busy}>{progress !== null ? s.form.photo(progress) : busy ? s.form.busy : s.form.submit}</button>
+        <button className="button main big" disabled={busy}>{progress !== null ? s.form.photo(progress) : busy ? s.form.busy : s.form.submit}</button>
         <p className="hint">{s.form.privacy}</p>
         <div className="samples">
           <p>{s.form.samples}</p>
-          {SAMPLES.map((sample, i) => (
-            <button type="button" className="text-button" key={i} disabled={busy} onClick={() => { setText(sample); setFile(null); void run(sample, null); }}>{s.form.sampleNames[i]}</button>
-          ))}
+          <div>
+            {SAMPLES.map((sample, i) => (
+              <button type="button" className="chip" key={i} disabled={busy} onClick={() => { setText(sample); setFile(null); void run(sample, null); }}>{s.form.sampleNames[i]}</button>
+            ))}
+          </div>
         </div>
       </form>
+
+      <ul className="facts">
+        {s.home.facts(meta ? meta.agents.toLocaleString(locale(lang)) : "…", meta ? formatDate(meta.as_on, lang) : "…").map(([title, detail], i) => (
+          <li key={title}><Icon name={icons[i]} /><div><strong>{title}</strong><p>{detail}</p></div></li>
+        ))}
+      </ul>
       <AgentSearch />
     </div>
   );
@@ -92,7 +111,7 @@ function AgentSearch() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return (
-    <section className="agent-search">
+    <section className="card agent-search">
       <h2>{s.agent.title}</h2>
       <form onSubmit={async (e) => {
         e.preventDefault();

@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { api, type Claims, type Leg, type Report } from "../api";
 import { CopyButton, ErrorNote, Field, errorText, useApp } from "../ui";
 
 type Links = { trip: string; family: string };
+
+function Step({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
+  const id = useId();
+  return <section className="step" role="group" aria-labelledby={id}><div><h2 id={id}>{title}</h2>{lead && <p className="sub">{lead}</p>}</div><div className="step-fields">{children}</div></section>;
+}
 
 export function JourneyPage({ offer }: { offer: { claims: Claims; report: Report } | null }) {
   const { s, lang, meta } = useApp();
@@ -32,14 +37,14 @@ export function JourneyPage({ offer }: { offer: { claims: Claims; report: Report
       <div className="narrow">
         <h1>{s.ready.title}</h1>
         <p className="lead">{s.ready.save}</p>
-        <section className="sheet">
+        <section className="card">
           <h2>{s.ready.traveller(form.traveller_name)}</h2>
-          <p>{s.ready.travellerLead}</p>
+          <p className="sub">{s.ready.travellerLead}</p>
           <code className="url">{links.trip}</code>{share(links.trip)}
         </section>
-        <section className="sheet">
+        <section className="card">
           <h2>{s.ready.family(form.family_name)}</h2>
-          <p>{s.ready.familyLead}</p>
+          <p className="sub">{s.ready.familyLead}</p>
           <code className="url">{links.family}</code>
           <div className="tools"><CopyButton text={links.family} /><a className="button quiet" href={links.family} target="_blank" rel="noreferrer">{s.ready.open}</a></div>
         </section>
@@ -48,10 +53,9 @@ export function JourneyPage({ offer }: { offer: { claims: Claims; report: Report
   }
 
   return (
-    <div className="narrow">
-      <h1>{s.setup.title}</h1>
-      <p className="lead">{s.setup.lead}</p>
-      <form className="long" onSubmit={async (e) => {
+    <div className="setup">
+      <div className="intro"><h1>{s.setup.title}</h1><p className="lead">{s.setup.lead}</p></div>
+      <form className="long card" onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
         setError("");
@@ -63,15 +67,12 @@ export function JourneyPage({ offer }: { offer: { claims: Claims; report: Report
           window.scrollTo(0, 0);
         } catch (err) { setError(errorText(err, s)); } finally { setBusy(false); }
       }}>
-        <fieldset>
-          <legend>{s.setup.who}</legend>
+        <Step title={s.setup.who}>
           <div className="pair">{input("traveller_name", s.setup.traveller)}{input("traveller_phone", s.setup.travellerPhone, { type: "tel", maxLength: 20 }, undefined, true)}</div>
           <div className="pair">{input("family_name", s.setup.family)}
-            {meta?.email_alerts !== false ? input("family_email", s.setup.email, { type: "email" }, undefined, true) : <p className="hint note">{s.setup.emailOff}</p>}</div>
-        </fieldset>
-        <fieldset>
-          <legend>{s.setup.plan}</legend>
-          <p>{s.setup.planLead}</p>
+            {meta?.email_alerts !== false ? input("family_email", s.setup.email, { type: "email" }, undefined, true) : <p className="hint aside">{s.setup.emailOff}</p>}</div>
+        </Step>
+        <Step title={s.setup.plan} lead={s.setup.planLead}>
           <ol className="legs">
             {legs.map((leg, i) => (
               <li key={i}>
@@ -95,18 +96,16 @@ export function JourneyPage({ offer }: { offer: { claims: Claims; report: Report
               {meta?.demo && [1, 2].map((m) => <option key={m} value={m}>{s.setup.minutes(m)}</option>)}
               {[6, 12, 24].map((h) => <option key={h} value={h * 60}>{s.setup.hours(h)}</option>)}
             </select>)}</Field>
-        </fieldset>
-        <fieldset>
-          <legend>{s.setup.pins}</legend>
+        </Step>
+        <Step title={s.setup.pins}>
           <div className="pair">{input("pin", s.setup.pin, pin, s.setup.pinHint)}{input("help_pin", s.setup.helpPin, pin, s.setup.helpHint)}</div>
-        </fieldset>
-        <fieldset>
-          <legend>{s.setup.offer}</legend>
+        </Step>
+        <Step title={s.setup.offer}>
           <div className="pair">{input("job_title", s.claims.job_title, { maxLength: 120 }, undefined, true)}{input("employer", s.claims.employer, { maxLength: 160 }, undefined, true)}</div>
           <div className="pair">{input("agent_name", s.claims.agent_name, { maxLength: 160 }, undefined, true)}{input("agent_contact", s.setup.contact, { maxLength: 200 }, undefined, true)}</div>
-        </fieldset>
+        </Step>
         <ErrorNote text={error} />
-        <button className="button main" disabled={busy}>{busy ? s.setup.creating : s.setup.create}</button>
+        <div className="step-end"><button className="button main big" disabled={busy}>{busy ? s.setup.creating : s.setup.create}</button></div>
       </form>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, api, type Lang } from "./api";
 import { MAX_SECONDS, MicError, record, type Recording } from "./recorder";
-import { useApp } from "./ui";
+import { Icon, useApp } from "./ui";
 
 /** Two buttons, then a recording panel with a live level, so it is always clear what is happening. */
 export function Voice({ disabled, onText, onError }: { disabled: boolean; onText: (text: string) => void; onError: (message: string) => void }) {
@@ -62,7 +62,7 @@ export function Voice({ disabled, onText, onError }: { disabled: boolean; onText
 
   if (state === "idle") {
     return (["hi", "en"] as const).map((lang) => (
-      <button key={lang} type="button" className="button quiet" disabled={disabled} onClick={() => void start(lang)}>{v.speak[lang]}</button>
+      <button key={lang} type="button" className="tool" aria-label={v.speak[lang]} disabled={disabled} onClick={() => void start(lang)}><Icon name="mic" /><span className="wide">{v.speak[lang]}</span><span className="tight">{v.short[lang]}</span></button>
     ));
   }
   return (

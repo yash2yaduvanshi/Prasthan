@@ -57,17 +57,17 @@ export function FamilyPage({ token }: { token: string }) {
           })}
         </section>
       ) : (
-        <section className="calm">
+        <section className={view.ended_at ? "calm ended" : "calm"}>
           <h1>{view.ended_at ? s.family.ended(name) : s.family.ok(name)}</h1>
           <p className="lead">{view.ended_at ? s.family.endedLead : s.family.okLead(formatTime(view.next_due_at, lang))}</p>
         </section>
       )}
       <ErrorNote text={error} />
 
-      {alarm && <section className="steps"><h2>{s.family.now}</h2><ol>{s.family.steps.map((x) => <li key={x}>{x}</li>)}</ol></section>}
+      {alarm && <section className="card steps"><h2>{s.family.now}</h2><ol>{s.family.steps.map((x) => <li key={x}>{x}</li>)}</ol></section>}
 
       <div className="columns">
-        <section>
+        <section className="card">
           <h2>{s.family.track}</h2>
           <p className="hint no-print">{s.family.updated}</p>
           <ol className="line">
@@ -83,7 +83,7 @@ export function FamilyPage({ token }: { token: string }) {
             ))}
           </ol>
         </section>
-        <section className="sheet">
+        <section className="card">
           <h2>{s.family.file}</h2>
           <dl className="file-rows">{rows.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           <button type="button" className="button main no-print" onClick={() => window.print()}>{s.family.print}</button>
