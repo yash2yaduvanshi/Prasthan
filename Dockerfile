@@ -1,11 +1,12 @@
-FROM node:22-slim AS web
+# Official Docker images, from the public mirror: Docker Hub often limits shared build machines.
+FROM public.ecr.aws/docker/library/node:22-slim AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-FROM python:3.13-slim
+FROM public.ecr.aws/docker/library/python:3.13-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-hin \
  && rm -rf /var/lib/apt/lists/*
