@@ -12,6 +12,8 @@ RUN apt-get update \
 WORKDIR /srv/backend
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/scripts/get_speech_models.py ./scripts/
+RUN python scripts/get_speech_models.py
 COPY backend/app ./app
 COPY backend/data ./data
 COPY --from=web /web/dist /srv/frontend/dist
