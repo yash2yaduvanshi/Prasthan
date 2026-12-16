@@ -157,6 +157,8 @@ flowchart TD
 | Web app | React, TypeScript, Vite | Types catch mistakes before the app runs |
 | Database | SQLite on a laptop, PostgreSQL online | SQLAlchemy lets the same code use both |
 | Reading photos | Tesseract OCR | Free, runs on our server, reads English and Hindi |
+| Reading photos without Tesseract | tesseract.js | The same reader, running inside the browser. Nothing to install. |
+| Voice | Vosk | Works offline on our server, in Hindi and Indian English |
 | Finding similar names | RapidFuzz | Compares a name with all agents in milliseconds |
 | Encryption | `cryptography` (Fernet) | A standard, tested recipe. We did not invent our own. |
 | Packaging | Docker, GitHub Actions | Same setup everywhere, and every push is tested |
@@ -168,6 +170,7 @@ One server runs everything: it serves the web pages, answers the API and sends a
 | Method and path | What it does |
 |---|---|
 | `POST /api/offers/read` | Text or file in, claims and report out |
+| `POST /api/speech` | Short recording in, text out |
 | `POST /api/offers/check` | Checks again with corrected claims |
 | `GET /api/agents?q=` | Searches licensed agents |
 | `POST /api/complaints/draft` | Writes a complaint |
@@ -186,6 +189,18 @@ While developing, an interactive list is at `/api/docs`.
 ### Reading (`reading.py`)
 
 The file type is decided from its first bytes, not its name. PDFs with text are read directly. Photos and scanned pages go through OCR. Small images are enlarged and dark-mode screenshots are inverted first, because OCR reads dark text on white best.
+
+If the server has no Tesseract, the browser reads photos itself (`photo.ts`) and sends only the text.
+
+### Voice (`recorder.ts`, `speech.py`)
+
+1. The person chooses Hindi or English and speaks. A moving bar shows that the microphone hears them.
+2. The browser turns the recording into a plain 16 kHz sound file and sends it to our server.
+3. Vosk, an offline speech engine, writes down the words.
+4. People say numbers as words, so "पैंतालीस हजार" becomes 45,000 and "two lakh fifty thousand" becomes 2,50,000. Without this step, the fee check would miss them.
+5. The text appears in the box, so the person can correct it before checking.
+
+The first version used the browser's built-in speech service. It could stop after asking for permission and give no reason, so we replaced it. We compared two offline engines on the same Hindi recordings: Vosk got them almost word for word in about a second, while Whisper (small) garbled many words and used four times the memory.
 
 ### Picking out facts (`extraction.py`)
 
@@ -269,6 +284,7 @@ The map can be a few kilometres off along rivers. In testing, the Myanmar town o
 | Fee and payment rules | [Emigration (Amendment) Rules, 2017, rule 25](https://www.legitquest.com/act/emigration-amendment-rules-2017/945B) | 14 December 2017 |
 | Visa advice for Thailand | [Embassy of India, Bangkok](https://embassyofindiabangkok.gov.in/public/assets/pdf/advisory_sep20_bangkok.pdf) | 19 September 2024 |
 | Risky places | Embassy advisories, a Rajya Sabha reply and news reports listed in [`sources.json`](backend/data/sources.json) | 2023 to 2026 |
+| Speech models | [Vosk small Hindi and Indian English](https://alphacephei.com/vosk/models), Apache 2.0 | Versions 0.22 and 0.4 |
 | Country borders | [Natural Earth](https://www.naturalearthdata.com/), public domain | |
 
 `scripts/ingest_agents.py` turns the 627-page PDF into data. It read all 2,447 rows, which matches the last serial number in the PDF. Run it again when the government publishes a new list:
@@ -283,7 +299,7 @@ python scripts/ingest_agents.py ACTIVE.pdf STATE.pdf -o data/agents.json.gz
 
 | Data | Kept? | How |
 |---|---|---|
-| Offers, files, complaints | No | Handled in memory and dropped |
+| Offers, files, voice recordings, complaints | No | Handled in memory and dropped |
 | Names, places, notes | Yes | Encrypted before they reach the database |
 | PINs | Only a hash | scrypt with random salt, which is slow to guess |
 | Secret links | Only a hash | SHA-256. The family link is also kept inside the encrypted record, for alert emails. |
@@ -293,7 +309,7 @@ python scripts/ingest_agents.py ACTIVE.pdf STATE.pdf -o data/agents.json.gz
 - **Same response.** Both PINs are always tested, and both give the same reply.
 - **Abuse limits.** 30 posts a minute per address, files up to 10 MB, and limits on pages and text.
 - **Browser protection.** A content security policy blocks scripts from other sites.
-- **Outside services.** A website name found in an offer is looked up in the public domain register. Voice input uses the browser's speech service, and the app says so.
+- **Outside services.** A website name found in an offer is looked up in the public domain register. Voice recordings go only to our own server and are not saved.
 
 **Careful wording.** The app never calls anyone a scammer. It says which claim does not match which record.
 
@@ -312,7 +328,7 @@ python scripts/ingest_agents.py ACTIVE.pdf STATE.pdf -o data/agents.json.gz
 
 ## 11. Testing and accuracy
 
-**55 automated tests** cover the rules, both PINs, alarms, encryption, deletion, damaged files and the AI limits. They run on every push to GitHub.
+**73 automated tests** cover the rules, both PINs, alarms, encryption, deletion, damaged files, spoken offers and the AI limits. They run on every push to GitHub, and the start file is tested on Windows.
 
 ### Accuracy
 
@@ -337,6 +353,8 @@ After rounds 1 and 2 we fixed the misses and moved those offers to the developme
 - A newly licensed agent may be missing until the list is refreshed.
 - The government's separate list of *unregistered* agents is not included. We could not get it as a file.
 - Only English, Hindi and Hinglish are read. Tamil, Telugu, Malayalam, Bengali and others are not yet supported.
+- Voice was tested with computer-made voices, not yet with real people, accents or background noise. Names of agents are often misheard.
+- Scanned PDFs need Tesseract on the server. Photos do not.
 - Email is the only message sent out. SMS and WhatsApp need a paid service.
 - The help PIN tells the family. It does not call the police or an embassy.
 - A traveller with no phone or signal can't check in. The missed check-in alarm covers that.
@@ -345,42 +363,25 @@ After rounds 1 and 2 we fixed the misses and moved those offers to the developme
 
 ## 13. Run it on your computer
 
-You need [Python 3.11 or newer](https://www.python.org/downloads/), [Node.js 22](https://nodejs.org/) and, to read photos, Tesseract OCR with Hindi.
-
-### Windows (PowerShell)
-
-Install Tesseract from [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki). In its installer, open *Additional language data* and tick *Hindi*. The app finds it in the usual folder.
-
-```powershell
-git clone https://github.com/yash2yaduvanshi/Prasthan.git
-cd Prasthan\frontend
-npm ci
-npm run build
-cd ..\backend
-py -m venv .venv
-.venv\Scripts\python -m pip install -r requirements-dev.txt
-$env:DEMO_MODE = "true"
-.venv\Scripts\python -m uvicorn app.main:app --port 8000
-```
-
-### Mac or Linux
+Install [Python 3.11 or newer](https://www.python.org/downloads/) and [Node.js 22 or newer](https://nodejs.org/), then get the code:
 
 ```bash
-# Mac: brew install tesseract tesseract-lang
-# Ubuntu: sudo apt install tesseract-ocr tesseract-ocr-hin
 git clone https://github.com/yash2yaduvanshi/Prasthan.git
-cd Prasthan/frontend && npm ci && npm run build
-cd ../backend
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-DEMO_MODE=true .venv/bin/python -m uvicorn app.main:app --port 8000
 ```
 
-Open <http://localhost:8000>. Press Ctrl+C to stop. `DEMO_MODE` adds 1 and 2 minute check-ins, so you can show a missed one.
+**Windows:** open the `Prasthan` folder and double-click `start.bat`.
+
+**Mac or Linux:** run `python3 run.py` in the `Prasthan` folder.
+
+The first start takes a few minutes, because it installs everything and downloads 80 MB of speech models. Later starts take seconds. The browser opens by itself. Press Ctrl+C to stop.
+
+`run.py` also turns on `DEMO_MODE`, which adds 1 and 2 minute check-ins so you can show a missed one. While developing, the API list is at `/api/docs`.
+
+Tesseract is optional. Without it, the browser reads photos. With it, the server reads photos and scanned PDFs too. On Windows, install it from [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki) and add Hindi.
 
 ### Run the tests
 
-From the `backend` folder:
+From the `backend` folder, after the first start:
 
 ```bash
 .venv/bin/python -m pytest                    # Windows: .venv\Scripts\python -m pytest
@@ -413,6 +414,7 @@ backend/
     reading.py      files to text, OCR
     extraction.py   text to claims
     ai_reader.py    optional AI, with limits
+    speech.py       voice to text, spoken numbers to digits
     registry.py     licensed agent lookups
     places.py       place names, borders, risky places
     checks.py       the rules and the final result
@@ -429,11 +431,14 @@ backend/
   tests/            automated tests
 frontend/src/
   pages/            Check, Report, Journey, Trip (traveller), Family, Help
+  recorder.ts       microphone to sound file
+  photo.ts          reads photos in the browser
   strings.ts        every word, in English and Hindi
   api.ts            talks to the server
   ui.tsx            shared parts, including the signal
   styles.css        the design
 .github/workflows/  tests on every push
+start.bat, run.py   set up and start everything
 ```
 
 **Read it in this order:** `checks.py`, then `extraction.py`, then `journeys.py`. The rest supports these three.
@@ -479,6 +484,9 @@ No. A location is shared only when the traveller checks in and chooses to add it
 
 **Is it legal to use this data?**
 The agent list and mission contacts are published by the government for public checking. The app shows the source and does not claim to be a government service.
+
+**Where does the voice recording go?**
+Only to our own server, which turns it into text and drops it. No outside speech service is used.
 
 **Why SQLite and PostgreSQL?**
 SQLite needs no setup on a laptop. PostgreSQL suits a live site. The code is the same for both.
