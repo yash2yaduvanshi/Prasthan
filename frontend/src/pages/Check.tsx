@@ -1,15 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { api, type Agent, type CheckResult, type Claims, type Report } from "../api";
+import { readPhoto } from "../photo";
 import { SAMPLES, strings } from "../strings";
 import { ErrorNote, Field, errorText, formatDate, locale, useApp } from "../ui";
+import { Voice } from "../Voice";
 import { ReportView } from "./Report";
-
-type Recognition = {
-  lang: string; continuous: boolean; interimResults: boolean; start(): void; stop(): void;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null;
-};
-const SpeechApi = ((window as unknown as Record<string, unknown>).SpeechRecognition
-  ?? (window as unknown as Record<string, unknown>).webkitSpeechRecognition) as (new () => Recognition) | undefined;
 
 export function CheckPage({ onOffer }: { onOffer: (offer: { claims: Claims; report: Report }) => void }) {
   const { s, lang, meta } = useApp();
@@ -18,16 +13,23 @@ export function CheckPage({ onOffer }: { onOffer: (offer: { claims: Claims; repo
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<CheckResult | null>(null);
-  const [listening, setListening] = useState(false);
-  const voice = useRef<Recognition | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [heard, setHeard] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
-  useEffect(() => () => voice.current?.stop(), []);
 
   async function run(value: string, upload: File | null) {
     if (!value.trim() && !upload) return setError(s.form.empty);
     setBusy(true);
     setError("");
     try {
+      if (upload?.type.startsWith("image/") && meta?.reads_photos === false) {
+        setProgress(0);
+        let words = "";
+        try { words = (await readPhoto(upload, setProgress)).trim(); } catch { /* shown below */ }
+        if (words.length < 15) return setError(s.form.photoFailed);
+        value = [value, words].filter(Boolean).join("\n");
+        upload = null;
+      }
       const reply = await api.read(value, upload);
       setResult(reply);
       onOffer(reply);
@@ -36,27 +38,8 @@ export function CheckPage({ onOffer }: { onOffer: (offer: { claims: Claims; repo
       setError(errorText(e, s));
     } finally {
       setBusy(false);
+      setProgress(null);
     }
-  }
-
-  function speak() {
-    if (listening) return voice.current?.stop();
-    if (!SpeechApi) return;
-    const recogniser = new SpeechApi();
-    const before = text ? text + "\n" : "";
-    recogniser.lang = locale(lang);
-    recogniser.continuous = true;
-    recogniser.interimResults = true;
-    recogniser.onresult = (e) => setText(before + Array.from(e.results, (r) => r[0].transcript).join(" "));
-    recogniser.onend = () => setListening(false);
-    recogniser.onerror = (e) => {
-      setListening(false);
-      if (e.error !== "aborted") setError(e.error === "not-allowed" ? s.form.micBlocked : s.form.speakFailed);
-    };
-    setError("");
-    recogniser.start();
-    voice.current = recogniser;
-    setListening(true);
   }
 
   if (result) {
@@ -84,11 +67,11 @@ export function CheckPage({ onOffer }: { onOffer: (offer: { claims: Claims; repo
           {file
             ? <span className="file">{file.name} <button type="button" className="text-button" onClick={() => setFile(null)}>{s.form.fileAdded}</button></span>
             : <button type="button" className="button quiet" onClick={() => picker.current?.click()}>{s.form.file}</button>}
-          {SpeechApi && <button type="button" className="button quiet" aria-pressed={listening} onClick={speak}>{listening ? s.form.stop : s.form.speak}</button>}
+          <Voice disabled={busy} onError={setError} onText={(words) => { setText((t) => (t.trim() ? t.trim() + "\n" : "") + words); setHeard(true); }} />
         </div>
-        {listening && <p className="hint">{s.form.speakNote}</p>}
+        {heard && text && <p role="status">{s.form.heard}</p>}
         <ErrorNote text={error} />
-        <button className="button main" disabled={busy}>{busy ? s.form.busy : s.form.submit}</button>
+        <button className="button main" disabled={busy}>{progress !== null ? s.form.photo(progress) : busy ? s.form.busy : s.form.submit}</button>
         <p className="hint">{s.form.privacy}</p>
         <div className="samples">
           <p>{s.form.samples}</p>
