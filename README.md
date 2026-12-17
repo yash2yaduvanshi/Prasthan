@@ -245,7 +245,7 @@ If the service fails, the app carries on without it.
 
 1. The traveller and a family member set it up **on the family member's phone**. They enter the stops, how often to check in (6, 12 or 24 hours) and two PINs.
 2. The app makes two links. One goes to the traveller. The other stays with the family.
-3. The traveller checks in with a PIN, and can add a location or a note.
+3. The traveller checks in with a PIN. Every check-in sends the phone's **live location**. A place name and a note are optional.
 4. The family page refreshes every 20 seconds.
 
 ### The two PINs
@@ -255,13 +255,25 @@ If the service fails, the app carries on without it.
 
 Someone may be watching the phone, so the traveller's page never mentions a help PIN. Ending the trip with the help PIN also looks normal, and the alarm stays.
 
-### The five alarms
+### Live location on every check-in
+
+Someone may force the traveller to type a false place. So a typed place never replaces the live location.
+
+- The family page shows where the phone is first, and the typed place under it.
+- If the two are more than 60 km apart, or in different countries, the family gets an alarm. The traveller's screen shows nothing about it.
+- The server refuses a check-in that has neither a live location nor a reason for its absence.
+- If the phone has location blocked or finds no signal, the traveller can still check in. The family is told that live location was missing. We allow this because **a call for help must never fail for lack of GPS**.
+- Turning location off does not clear an earlier alarm. The last live location stays in the file for the embassy.
+
+### The seven alarms
 
 | Alarm | When |
 |---|---|
 | Asked for help | The help PIN was used |
 | Near a risky place | Within 12 km of a place with documented trafficking cases |
 | Off route | In a country that is not in the plan |
+| Typed place doesn't match | The typed place is more than 60 km from the phone, or in another country |
+| No live location | The last check-in came without one |
 | Missed check-in | Late by more than the grace time: 1 hour for 6-hour check-ins, 2 hours for 12 or 24 |
 | Wrong PIN | Five wrong tries. Check-ins lock for 15 minutes. |
 
@@ -333,7 +345,7 @@ python scripts/ingest_agents.py ACTIVE.pdf STATE.pdf -o data/agents.json.gz
 
 ## 11. Testing and accuracy
 
-**74 automated tests** cover the rules, both PINs, alarms, encryption, deletion, damaged files, spoken offers and the AI limits. They run on every push to GitHub, and the start file is tested on Windows.
+**83 automated tests** cover the rules, both PINs, alarms, encryption, deletion, damaged files, spoken offers and the AI limits. They run on every push to GitHub, and the start file is tested on Windows.
 
 ### Accuracy
 
@@ -363,6 +375,9 @@ After rounds 1 and 2 we fixed the misses and moved those offers to the developme
 - Email is the only message sent out. SMS and WhatsApp need a paid service.
 - The help PIN tells the family. It does not call the police or an embassy.
 - A traveller with no phone or signal can't check in. The missed check-in alarm covers that.
+- Location is taken at each check-in, not all the time. A website can't track a phone while the page is closed.
+- An app that fakes GPS on the phone can still fool the live location.
+- Live location needs a secure (https) address. `localhost` also works.
 - Phone numbers and rules can change. Sources and dates are shown so people can verify them.
 - The app has not yet been tested with real job seekers.
 
@@ -486,7 +501,7 @@ That page never mentions the help PIN and can't delete the journey. If check-ins
 The check-in can't be sent, so the family sees a missed check-in. A false alarm is better than silence.
 
 **Can the family track the person secretly?**
-No. A location is shared only when the traveller checks in and chooses to add it.
+No. The location is sent only when the traveller checks in, the page says so, and the browser asks for permission first.
 
 **Is it legal to use this data?**
 The agent list and mission contacts are published by the government for public checking. The app shows the source and does not claim to be a government service.

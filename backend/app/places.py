@@ -80,6 +80,11 @@ def nearby_risk(lat: float, lon: float) -> str | None:
     return name if km <= RISK_RADIUS_KM else None
 
 
+def nearest_city(lat: float, lon: float, within_km: float = 50) -> str | None:
+    km, name = min((distance_km(lat, lon, c[1], c[2]), n) for n, c in CITIES.items())
+    return name if km <= within_km else None
+
+
 @lru_cache(maxsize=1)
 def _borders() -> list[tuple[str, tuple[float, float, float, float], list]]:
     """Natural Earth 1:10m borders, decoded from TopoJSON into rings."""

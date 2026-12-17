@@ -16,12 +16,13 @@ from sqlalchemy.orm import Session as DbSession
 from .config import settings
 from .contacts import contacts_for
 from .db import Event, Journey, now
-from .places import COUNTRIES, KNOWN_RISK, SOURCES, locate, resolve
+from .places import CITIES, COUNTRIES, KNOWN_RISK, SOURCES, distance_km, locate, nearest_city, resolve
 from .security import hash_pin, hash_token, new_token, pin_matches, seal, unseal
 
 MAX_WRONG_PINS = 5
 LOCK_MINUTES = 15
 LONGEST_JOURNEY_DAYS = 180
+MISMATCH_KM = 60  # cities and their airports are wide, so a smaller gap proves nothing
 
 
 class Leg(BaseModel):
@@ -79,9 +80,21 @@ class CheckIn(BaseModel):
     lat: float | None = Field(None, ge=-90, le=90)
     lon: float | None = Field(None, ge=-180, le=180)
     accuracy_m: float | None = Field(None, ge=0, le=10_000_000)
+    # Why there is no live location. Asking for help must never depend on GPS, so this is allowed, but the family sees it.
+    no_location: Literal["", "blocked", "unavailable", "insecure"] = ""
     place: str = Field("", max_length=80)
     note: str = Field("", max_length=300)
     end: bool = False
+
+    @model_validator(mode="after")
+    def live_location_or_a_reason(self) -> CheckIn:
+        if self.lat is None or self.lon is None:
+            if not self.no_location:
+                raise ValueError("Share your live location to check in.")
+            self.lat = self.lon = None
+        else:
+            self.no_location = ""
+        return self
 
 
 class PinError(Exception):
@@ -114,17 +127,29 @@ def find(db: DbSession, token: str, role: Literal["traveller", "family"]) -> Jou
     return db.scalar(select(Journey).where(column == hash_token(token)))
 
 
+def _typed_place_is_wrong(entry: CheckIn, borders: tuple[str, ...]) -> bool:
+    """Whether the typed place is clearly not where the phone is. Places we don't know are not judged."""
+    typed = resolve(entry.place)
+    if not typed:
+        return False
+    if not typed.is_city:
+        return bool(borders) and typed.country not in borders
+    _, lat, lon, _ = CITIES[typed.name]
+    return distance_km(entry.lat, entry.lon, lat, lon) - (entry.accuracy_m or 0) / 1000 > MISMATCH_KM
+
+
 def _position(entry: CheckIn) -> dict:
-    """What a check-in says about where the traveller is."""
+    """Where the traveller is. The phone's live location decides. A typed place is only what someone wrote."""
     if entry.lat is not None and entry.lon is not None:
         where = locate(entry.lat, entry.lon)
         return {"lat": round(entry.lat, 4), "lon": round(entry.lon, 4), "accuracy_m": entry.accuracy_m,
-                "country": where.country, "borders": list(where.borders), "risk": where.risk, "place": entry.place}
+                "country": where.country, "borders": list(where.borders), "risk": where.risk, "place": entry.place,
+                "near": nearest_city(entry.lat, entry.lon), "mismatch": _typed_place_is_wrong(entry, where.borders)}
     place = resolve(entry.place)
     if place:
-        return {"place": entry.place, "country": place.country, "borders": [place.country],
+        return {"no_location": entry.no_location, "place": entry.place, "country": place.country, "borders": [place.country],
                 "risk": place.name if place.name in KNOWN_RISK else None}
-    return {"place": entry.place, "country": None, "borders": [], "risk": None}
+    return {"no_location": entry.no_location, "place": entry.place, "country": None, "borders": [], "risk": None}
 
 
 def check_in(db: DbSession, journey: Journey, entry: CheckIn) -> None:
@@ -163,14 +188,23 @@ def alerts(journey: Journey) -> list[dict]:
         found.append({"kind": "help", "at": journey.help_at})
     moves = [(e, unseal(e.details)) for e in journey.events if e.kind in ("checkin", "help", "ended")]
     if moves:
-        event, spot = moves[-1]
-        if spot.get("risk"):
-            found.append({"kind": "risk_place", "at": event.at, "place": spot["risk"], "source": SOURCES[KNOWN_RISK[spot["risk"]]]})
+        last_event, last = moves[-1]
+        # Turning location off must not clear an alarm, so the last live position still counts.
+        live = [m for m in moves if m[1].get("lat") is not None]
+        spots = [live[-1], moves[-1]] if live and last.get("no_location") else [moves[-1]]
+        risky = [(e, spot) for e, spot in spots if spot.get("risk")]
         # Near a border the map cannot tell the side, so only alert when no planned country is close.
-        if spot.get("country") and not planned & set(spot.get("borders") or [spot["country"]]):
+        away = [(e, spot) for e, spot in spots if spot.get("country") and not planned & set(spot.get("borders") or [spot["country"]])]
+        for event, spot in risky[:1]:
+            found.append({"kind": "risk_place", "at": event.at, "place": spot["risk"], "source": SOURCES[KNOWN_RISK[spot["risk"]]]})
+        for event, spot in away[:1]:
             found.append({"kind": "off_route", "at": event.at, "place": spot["country"]})
+        if last.get("mismatch"):
+            found.append({"kind": "place_mismatch", "at": last_event.at, "place": last["place"]})
     if not journey.ended_at and now() > journey.next_due_at + grace(journey):
         found.append({"kind": "missed", "at": journey.next_due_at})
+    if moves and moves[-1][1].get("no_location"):
+        found.append({"kind": "no_location", "at": moves[-1][0].at})
     if any(e.kind == "wrong_pin" for e in journey.events):
         last = [e for e in journey.events if e.kind == "wrong_pin"][-1]
         if not any(e.kind in ("checkin", "ended") and e.id > last.id for e in journey.events):

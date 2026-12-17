@@ -31,9 +31,10 @@ export type Trip = {
 };
 export type JourneyEvent = {
   kind: "started" | "checkin" | "help" | "ended" | "wrong_pin"; at: string; place?: string; country?: string | null;
-  borders?: string[]; risk?: string | null; lat?: number; lon?: number; note?: string;
+  borders?: string[]; risk?: string | null; lat?: number; lon?: number; accuracy_m?: number | null; note?: string;
+  near?: string | null; mismatch?: boolean; no_location?: "blocked" | "unavailable" | "insecure";
 };
-export type Alarm = { kind: "help" | "risk_place" | "off_route" | "missed" | "wrong_pin"; at: string; place?: string; source?: Source };
+export type Alarm = { kind: "help" | "risk_place" | "off_route" | "place_mismatch" | "missed" | "no_location" | "wrong_pin"; at: string; place?: string; source?: Source };
 export type Mission = { country: string; post: string; phone: string; mobile: string; email: string };
 export type Contacts = {
   helplines: { name: Text; phone: string; tel: string; note: Text }[]; helpline_source: Source;

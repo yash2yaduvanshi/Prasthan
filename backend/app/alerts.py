@@ -20,6 +20,8 @@ SUBJECT = {
     "missed": "{name} missed a check-in",
     "risk_place": "{name} checked in near a place with known trafficking cases",
     "off_route": "{name} checked in from a country that is not in the plan",
+    "place_mismatch": "{name} typed a place that does not match the phone's live location",
+    "no_location": "{name} checked in without a live location",
     "wrong_pin": "Someone entered the wrong PIN several times on {name}'s journey",
 }
 

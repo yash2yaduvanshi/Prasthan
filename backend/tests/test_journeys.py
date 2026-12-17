@@ -8,6 +8,7 @@ from app.places import locate
 from app.security import unseal
 
 CHECK_IN = "/api/journeys/traveller/check-ins"
+BANGKOK = {"lat": 13.75, "lon": 100.5}
 
 
 def family(client, headers):
@@ -38,7 +39,7 @@ def test_help_pin_alerts_family_but_looks_normal_to_anyone_watching(client, trip
 
 def test_ending_with_the_help_pin_keeps_the_alarm(client, trip):
     traveller, home = trip
-    assert client.post(CHECK_IN, headers=traveller, json={"pin": "9753", "end": True}).json()["ended"] is True
+    assert client.post(CHECK_IN, headers=traveller, json={"pin": "9753", "end": True, **BANGKOK}).json()["ended"] is True
     view = family(client, home)
     assert view["alerts"][0]["kind"] == "help" and view["events"][-1]["kind"] == "help"
 
@@ -67,11 +68,61 @@ def test_near_a_border_shows_both_embassies_and_does_not_guess_the_side(client, 
     assert {"Thailand", "Myanmar"} <= {m["country"] for m in family(client, home)["contacts"]["missions"]}
 
 
+def test_a_typed_place_cannot_replace_the_live_location(client, trip):
+    traveller, home = trip
+    refused = client.post(CHECK_IN, headers=traveller, json={"pin": "2468", "place": "Bangkok"})
+    assert refused.status_code == 422 and "live location" in refused.text
+    half = client.post(CHECK_IN, headers=traveller, json={"pin": "2468", "place": "Bangkok", "lat": 13.75})
+    assert half.status_code == 422
+    assert [e["kind"] for e in family(client, home)["events"]] == ["started"]
+
+
+def test_a_false_typed_place_is_shown_to_the_family_only(client, trip):
+    traveller, home = trip
+    # Told to type "Bangkok" while the phone is in Phnom Penh.
+    lie = client.post(CHECK_IN, headers=traveller, json={"pin": "2468", "place": "Bangkok", "lat": 11.56, "lon": 104.92})
+    assert lie.status_code == 200 and "mismatch" not in lie.text and "Phnom" not in lie.text
+    view = family(client, home)
+    assert [a["kind"] for a in view["alerts"]] == ["off_route", "place_mismatch"]
+    assert view["events"][-1]["near"] == "Phnom Penh" and view["events"][-1]["country"] == "Cambodia"
+
+
+@pytest.mark.parametrize("typed", ["Bangkok", "Thailand", "hotel near the station", ""])
+def test_an_honest_or_unknown_typed_place_raises_nothing(client, trip, typed):
+    traveller, home = trip
+    client.post(CHECK_IN, headers=traveller, json={"pin": "2468", "place": typed, "lat": 13.69, "lon": 100.75})  # its airport
+    assert kinds(client, home) == []
+
+
+def test_help_still_gets_through_when_the_phone_has_no_location(client, trip):
+    traveller, home = trip
+    body = {"no_location": "blocked", "place": "Bangkok"}
+    normal = client.post(CHECK_IN, headers=traveller, json={"pin": "2468", **body})
+    assert normal.status_code == 200 and kinds(client, home) == ["no_location"]
+    assert client.post(CHECK_IN, headers=traveller, json={"pin": "9753", **body}).status_code == 200
+    assert kinds(client, home) == ["help", "no_location"]
+    client.post(CHECK_IN, headers=traveller, json={"pin": "2468", **BANGKOK})
+    assert kinds(client, home) == ["help"]
+
+
+def test_turning_location_off_does_not_clear_an_alarm(client, trip):
+    traveller, home = trip
+    client.post(CHECK_IN, headers=traveller, json={"pin": "2468", "lat": 11.56, "lon": 104.92})  # Phnom Penh
+    client.post(CHECK_IN, headers=traveller, json={"pin": "2468", "place": "Bangkok", "no_location": "unavailable"})
+    assert kinds(client, home) == ["off_route", "no_location"]
+    client.post(CHECK_IN, headers=traveller, json={"pin": "2468", **BANGKOK})
+    assert kinds(client, home) == []
+
+
+def test_every_alarm_has_an_email_subject():
+    assert set(alerts.SUBJECT) == {"help", "risk_place", "off_route", "place_mismatch", "missed", "no_location", "wrong_pin"}
+
+
 def test_wrong_pins_lock_and_warn(client, trip):
     traveller, home = trip
-    codes = [client.post(CHECK_IN, headers=traveller, json={"pin": "0000"}).status_code for _ in range(5)]
+    codes = [client.post(CHECK_IN, headers=traveller, json={"pin": "0000", **BANGKOK}).status_code for _ in range(5)]
     assert codes == [401, 401, 401, 401, 423]
-    assert client.post(CHECK_IN, headers=traveller, json={"pin": "2468"}).status_code == 423
+    assert client.post(CHECK_IN, headers=traveller, json={"pin": "2468", **BANGKOK}).status_code == 423
     assert kinds(client, home) == ["wrong_pin"]
 
 
@@ -115,7 +166,7 @@ def test_alert_email_is_sent_once_and_again_after_it_clears(client, trip, monkey
     object.__setattr__(alerts.settings, "smtp_host", "mail.test")
     monkeypatch.setattr(alerts, "send", sent.append)
     try:
-        client.post(CHECK_IN, headers=traveller, json={"pin": "9753"})
+        client.post(CHECK_IN, headers=traveller, json={"pin": "9753", **BANGKOK})
         mine = lambda: [m for m in sent if home["X-Journey-Token"] in m.get_content()]  # noqa: E731
         alerts.run_once()
         alerts.run_once()
